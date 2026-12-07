@@ -1,3 +1,14 @@
+# ===============================
+# Gitignore Rules
+# ===============================
+
+# ───────────────────────────────
+# Generated Knowledge & Artifacts
+# ───────────────────────────────
+
+# Repository Intelligence Knowledge Base
+RIKB/
+
 # ───────────────────────────────
 # Runtime Logs
 # ───────────────────────────────
@@ -13,8 +24,14 @@ crash.*
 # ───────────────────────────────
 
 Secrets
+secrets
+SECRETS
+
 .env
 *.pem
+
+# Local Entra identity migration exports
+/upn-plan-*.csv
 
 # ───────────────────────────────
 # JSON Secrets
@@ -45,6 +62,7 @@ rpm_packages/
 # ───────────────────────────────
 
 __pycache__/
+*.pyc
 *.py[cod]
 *.pyo
 *.pyd
@@ -81,32 +99,46 @@ sandbox.ipynb
 !.idea/modules.xml
 
 # ───────────────────────────────
+# Editor swap / temp files
+# ───────────────────────────────
+*.swp
+*.swo
+*~
+
+# ───────────────────────────────
 # Terraform
 # ───────────────────────────────
 
 # Terraform working directories created by `terraform init`
 .terraform/
 
-# Terraform state files (may contain sensitive data)
+# Terraform state files
 *.tfstate
 *.tfstate.*
 
-# Terraform variable files (often contain secrets or environment-specific values)
+# Terraform variable files
 *.tfvars
 *.tfvars.json
 *.tfvars.local
 
-# Local override files (used for local experimentation)
+# Terraform lock files
+# Note: some teams commit this to lock provider versions
+.terraform.lock.hcl
+
+# Local override files
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Terraform lock info file (transient)
+# Terraform lock info file
 .terraform.tfstate.lock.info
 
-# Terraform plan outputs (binary, environment-specific)
+# Terraform plan outputs
+tfplan
+tfplan.*
 *.tfplan
+*.tfplan.*
 
 # Terraform CLI configuration files
 .terraformrc

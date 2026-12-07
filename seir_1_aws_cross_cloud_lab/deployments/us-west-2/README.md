@@ -37,3 +37,5 @@ The operator stage stays disabled until the organization enables IAM Identity Ce
 Save any Windows files and lab evidence you need. Destroying the workload deletes the Windows root disks and the directory. Run the workload command above with `destroy` in place of `apply` while the foundation outputs still exist. After Directory Service and EC2 release their network interfaces, run `terraform -chdir=terraform-foundation destroy -var-file=../deployments/us-west-2/foundation.hcl`.
 
 For a full identity teardown, review `terraform -chdir=terraform-entra destroy -var-file=../deployments/us-west-2/entra.hcl` for the current stage. The dedicated test users live outside Terraform. Retire those users separately if they belong exclusively to the retiring lab.
+
+The shared GCS backend retains versioned state and lock history after teardown. Those objects can incur storage charges even when all three Terraform states list zero resources. [Cloud Storage pricing](https://cloud.google.com/storage/pricing)
