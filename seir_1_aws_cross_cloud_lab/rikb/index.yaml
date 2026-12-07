@@ -60,3 +60,21 @@ artifacts:
       authority: derived
     retrieval:
       default_retrieval: false
+  - path: evidence/deployment/aws-workload-20261207T030954Z.md
+    artifact_type: evidence
+    execution_id: aws-workload-20261207T030954Z
+    tags: [aws, deployment, windows]
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false
+  - path: evidence/deployment/gate08-inventory-2026-12-06.md
+    artifact_type: evidence
+    execution_id: aws-workload-20261207T030954Z
+    tags: [aws, deployment, windows]
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false

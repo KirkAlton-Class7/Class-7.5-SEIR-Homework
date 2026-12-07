@@ -1,2 +1,3 @@
 items:
-  - Live provider access and target selections require verification.
+  - Managed AD, running EC2, EBS and interface endpoints incur ongoing charges.
+  - The workload state contains the directory administrator password.

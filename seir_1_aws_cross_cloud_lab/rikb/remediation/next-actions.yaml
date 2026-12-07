@@ -1,4 +1,3 @@
 items:
-  - Select the approved AWS workload account and region before billable provisioning.
-  - Enable the organization instance in its intended AWS home region and capture the service provider metadata.
-  - Complete the trust exchange, issue the AWS SCIM credential and run the staged access checks.
+  - Organization IAM Identity Center console enablement in us-west-2 is on hold at user request.
+  - After enablement, configure the approved Entra external trust and validate SAML, SCIM and operator-session gates.

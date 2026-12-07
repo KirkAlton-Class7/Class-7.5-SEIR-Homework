@@ -1,0 +1,80 @@
+artifacts:
+  - path: evidence/terraform-style/bootstrap-20261207T000336Z/terraform-style-analysis.md
+    artifact_type: evidence
+    lifecycle:
+      state: historical
+      authority: derived
+    retrieval:
+      default_retrieval: false
+  - path: reports/terraform-style/bootstrap-20261207T000336Z/terraform-style-guide.md
+    artifact_type: report
+    lifecycle:
+      state: historical
+      authority: derived
+    retrieval:
+      default_retrieval: false
+    depends_on:
+      - evidence/terraform-style/bootstrap-20261207T000336Z/terraform-style-analysis.md
+  - path: reports/repository-intelligence.md
+    artifact_type: report
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: true
+  - path: inventory/files.yaml
+    artifact_type: inventory
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: true
+  - path: evidence/terraform-style/armageddon-20261207T004524Z/terraform-style-analysis.md
+    artifact_type: evidence
+    tags: [terraform, style-discovery]
+    scope: seir_1_aws_cross_cloud_lab/terraform
+    execution_id: armageddon-20261207T004524Z
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false
+  - path: reports/terraform-style/armageddon-20261207T004524Z/terraform-style-guide.md
+    artifact_type: report
+    tags: [terraform, style-discovery]
+    scope: seir_1_aws_cross_cloud_lab/terraform
+    execution_id: armageddon-20261207T004524Z
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false
+    depends_on:
+      - evidence/terraform-style/armageddon-20261207T004524Z/terraform-style-analysis.md
+  - path: evidence/deployment/entra-deploy-20261207T022425Z.md
+    artifact_type: evidence
+    execution_id: entra-deploy-20261207T022425Z
+    tags: [entra, deployment, aws]
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false
+  - path: evidence/deployment/aws-workload-20261207T030954Z.md
+    artifact_type: evidence
+    execution_id: aws-workload-20261207T030954Z
+    tags: [aws, deployment, windows]
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false
+  - path: evidence/deployment/gate08-inventory-2026-12-06.md
+    artifact_type: evidence
+    execution_id: aws-workload-20261207T030954Z
+    tags: [aws, deployment, windows]
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false

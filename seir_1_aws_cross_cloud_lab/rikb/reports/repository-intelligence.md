@@ -5,3 +5,5 @@ AWS Managed Microsoft AD, EC2, SSM and IAM Identity Center. Terraform manages th
 [Armageddon discovery](../evidence/terraform-style/armageddon-20261207T004524Z/terraform-style-analysis.md) records the evidence for the current Terraform organization. [Review the proposed guide](terraform-style/armageddon-20261207T004524Z/terraform-style-guide.md).
 
 The optional AWS network foundation, workload and Entra workforce use three Terraform roots. [Deployment checkpoint](../evidence/deployment/entra-deploy-20261207T022425Z.md) records the live Entra objects and the remaining AWS prerequisites.
+
+[Current AWS deployment evidence](../evidence/deployment/aws-workload-20261207T030954Z.md) records the deployed resources and the Windows trust check.

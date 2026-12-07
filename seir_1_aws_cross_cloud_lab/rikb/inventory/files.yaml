@@ -65,3 +65,10 @@ files:
   - terraform-foundation/outputs.tf
   - terraform-foundation/tests/foundation.tftest.hcl
   - terraform-foundation/variables.tf
+  - deployments/us-west-2/README.md
+  - deployments/us-west-2/entra.hcl
+  - deployments/us-west-2/foundation.hcl
+  - deployments/us-west-2/workload.hcl
+  - terraform-entra/.terraform.lock.hcl
+  - terraform-foundation/.terraform.lock.hcl
+  - terraform/.terraform.lock.hcl

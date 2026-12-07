@@ -18,7 +18,7 @@ The Windows computer joins `corp.balericabank.com` through AWS Managed Microsoft
 
 ## Deployment status
 
-The AWS workload target is account `167140820103` in `us-west-2`. The dedicated two-AZ network, security groups, service endpoints, instance profile and public key registration were applied through Terraform. [Environment inputs and operating instructions](deployments/us-west-2/README.md)
+The AWS workload target is account `167140820103` in `us-west-2`. The dedicated two-AZ network, private endpoints, Standard Managed AD directory and two private Windows hosts are deployed. The application host joined the domain and passed a live Windows secure-channel check. [Environment inputs and operating instructions](deployments/us-west-2/README.md) · [Live verification](rikb/evidence/deployment/aws-workload-20261207T030954Z.md) · [Gate 8 inventory](rikb/evidence/deployment/gate08-inventory-2026-12-06.md)
 
 The Entra tenant for `kirkdevsecops.com` contains the AWS IAM Identity Center gallery integration, the SCIM test group, the three Balerica workforce groups and the two lab members. The enterprise app requires assignments and uses SAML sign-in mode. Terraform generated and selected the signing certificate. A live refresh returned zero changes, and the published IdP metadata included the active certificate. The [Entra Terraform root](terraform-entra/README.md) owns the app settings and groups in a dedicated GCS state prefix. The two users are existing-user inputs to that root. In the deployed configuration set `gate = 4` and `prestage_groups = true` to retain the four pre-created groups before advancing the gates.
 
