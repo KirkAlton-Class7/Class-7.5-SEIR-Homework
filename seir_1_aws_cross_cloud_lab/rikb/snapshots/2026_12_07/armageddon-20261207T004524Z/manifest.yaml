@@ -1,0 +1,124 @@
+rikb_version: "1.0"
+repository:
+  id: REPO-001
+  name: seir_1_aws_cross_cloud_lab
+  repo_root_anchor: ${runtime:repo_root}
+  commit: 8701397e2475b5468e8a8ea4b6f38f5c5c546219
+analysis:
+  execution_id: armageddon-20261207T004524Z
+  execution_mode: refresh
+  analysis_date: "2026-12-07T00:45:24+00:00"
+  source_repository: class-7-tko-group-armageddon-2
+  source_revision: a9445047a37c9e28db0b32832d6486c646451b5b
+  anchored_path: "${armageddon_repo}"
+  scope: seir_1_aws_cross_cloud_lab/terraform
+generated_artifacts:
+  - path: README.md
+  - path: entities/repository.yaml
+  - path: evidence/assumptions.yaml
+  - path: evidence/observations.yaml
+  - path: evidence/terraform-style/bootstrap-20261207T000336Z/terraform-style-analysis.md
+  - path: evidence/unknowns.yaml
+  - path: findings/evidence.yaml
+  - path: findings/findings.yaml
+  - path: findings/risks.yaml
+  - path: findings/strengths.yaml
+  - path: framework/README.md
+  - path: framework/installation.json
+  - path: framework/path-policy.yaml
+  - path: framework/prompts/README.md
+  - path: framework/prompts/ai_assisted_development_refactoring/README.md
+  - path: framework/prompts/ai_assisted_development_refactoring/add-or-edit-feature-safely.md
+  - path: framework/prompts/ai_assisted_development_refactoring/behavior-preserving-modernization.md
+  - path: framework/prompts/ai_assisted_development_refactoring/dry-refactor.md
+  - path: framework/prompts/ai_assisted_development_refactoring/finish-repository-safely.md
+  - path: framework/prompts/ai_assisted_development_refactoring/language-migration-refactor.md
+  - path: framework/prompts/ai_assisted_development_refactoring/repository-evolution.md
+  - path: framework/prompts/ai_assisted_development_refactoring/terraform-module-refactor.md
+  - path: framework/prompts/repository_auditing/code-quality-audit.md
+  - path: framework/prompts/repository_auditing/documentation-gap-analysis.md
+  - path: framework/prompts/repository_auditing/repository-health-dashboard.md
+  - path: framework/prompts/repository_auditing/repository-maturity-scorecard.md
+  - path: framework/prompts/repository_auditing/repository-structure-review.md
+  - path: framework/prompts/repository_auditing/technical-debt-assessment.md
+  - path: framework/prompts/rikb-quick-start.md
+  - path: framework/prompts/workflow_optimization/README.md
+  - path: framework/prompts/workflow_optimization/knowledge-aware-refactoring-workflow.md
+  - path: framework/prompts/workflow_optimization/language-migration-workflow.md
+  - path: framework/prompts/workflow_optimization/repository-evolution-planning-workflow.md
+  - path: framework/prompts/workflow_optimization/repository-maturity-assessment-workflow.md
+  - path: framework/prompts/workflow_optimization/repository-readiness-workflow.md
+  - path: framework/prompts/workflow_optimization/technical-debt-prioritization-workflow.md
+  - path: framework/prompts/workflow_optimization/terraform-module-modernization-workflow.md
+  - path: framework/prompts/workflow_optimization/workflow-opportunity-assessment.md
+  - path: framework/repo-analysis-framework.md
+  - path: framework/repository-systems-analysis-system-prompt.md
+  - path: framework/retrieval-policy.yaml
+  - path: framework/rikb-agent-orchestration.md
+  - path: framework/rikb-artifact-contracts.md
+  - path: framework/rikb-bootstrap-scaffold.md
+  - path: framework/rikb-codex-skills.md
+  - path: framework/rikb-health-workflow.md
+  - path: framework/rikb-init.md
+  - path: framework/rikb-integrity-model.md
+  - path: framework/rikb-layout.md
+  - path: framework/rikb-ontology.md
+  - path: framework/rikb-skill-interface.md
+  - path: framework/rikb-system-prompt.md
+  - path: framework/schemas/path-reference.schema.yaml
+  - path: framework/schemas/retrieval-policy.schema.yaml
+  - path: framework/skills/README.md
+  - path: framework/skills/adapters/rikb-brainstorm/SKILL.md
+  - path: framework/skills/adapters/rikb-health/SKILL.md
+  - path: framework/skills/adapters/rikb-init/SKILL.md
+  - path: framework/skills/adapters/rikb-overview/SKILL.md
+  - path: framework/skills/adapters/rikb-plan/SKILL.md
+  - path: framework/skills/adapters/rikb-query/SKILL.md
+  - path: framework/skills/adapters/rikb-refactor/SKILL.md
+  - path: framework/skills/adapters/rikb-skills/SKILL.md
+  - path: framework/skills/adapters/rikb-update/SKILL.md
+  - path: framework/skills/core-skills.yaml
+  - path: framework/skills/extensions.yaml
+  - path: framework/skills/extensions/terraform-style-discovery/SKILL.md
+  - path: framework/skills/extensions/terraform-style-discovery/references/rikb-workflow.md
+  - path: framework/tools/rikb_health_check.py
+  - path: framework/tools/rikb_install_codex_skills.py
+  - path: framework/tools/rikb_validate_paths.py
+  - path: framework/tools/rikb_validate_retrieval_policy.py
+  - path: inventory/directories.yaml
+  - path: inventory/files.yaml
+  - path: metrics/health.yaml
+  - path: metrics/history.yaml
+  - path: path-policy.yaml
+  - path: remediation/backlog.yaml
+  - path: remediation/next-actions.yaml
+  - path: reports/engineering-dashboard.md
+  - path: reports/executive-summary.md
+  - path: reports/repository-intelligence.md
+  - path: reports/terraform-style/bootstrap-20261207T000336Z/terraform-style-guide.md
+  - path: retrieval-policy.yaml
+  - path: schemas/path-reference.schema.yaml
+  - path: schemas/retrieval-policy.schema.yaml
+  - path: snapshots/2026_12_07/bootstrap-20261207T000336Z/inventory.sha256
+  - path: tools/rikb_health_check.py
+  - path: tools/rikb_validate_paths.py
+  - path: tools/rikb_validate_retrieval_policy.py
+  - path: validation.yaml
+  - path: index.yaml
+  - path: manifest.yaml
+  - path: snapshots/2026_12_07/bootstrap-20261207T000336Z/manifest.yaml
+  - path: snapshots/2026_12_07/bootstrap-20261207T000336Z/index.yaml
+  - path: evidence/terraform-style/armageddon-20261207T004524Z/terraform-style-analysis.md
+  - path: reports/terraform-style/armageddon-20261207T004524Z/terraform-style-guide.md
+  - path: snapshots/2026_12_07/armageddon-20261207T004524Z/inventory.sha256
+  - path: snapshots/2026_12_07/armageddon-20261207T004524Z/index.yaml
+  - path: snapshots/2026_12_07/armageddon-20261207T004524Z/manifest.yaml
+  - path: snapshots/2026_12_07/armageddon-20261207T004524Z/terraform-style-analysis.md
+  - path: snapshots/2026_12_07/armageddon-20261207T004524Z/terraform-style-guide.md
+  - path: snapshots/2026_12_07/armageddon-20261207T004524Z/validation.yaml
+analysis_history:
+  - execution_id: bootstrap-20261207T000336Z
+    summary: Initial homework discovery.
+  - execution_id: armageddon-20261207T004524Z
+    commit: 8701397e2475b5468e8a8ea4b6f38f5c5c546219
+    summary: Reviewed Armageddon and registered a proposed lab-scoped guide.

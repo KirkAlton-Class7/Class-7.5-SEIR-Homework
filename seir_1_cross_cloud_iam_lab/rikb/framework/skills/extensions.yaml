@@ -1,0 +1,24 @@
+schema: rikb-skill-extensions.v1
+owner: golden_rikb
+extensions:
+  terraform-style-discovery:
+    owner: golden_rikb
+    source_skill: skills/extensions/terraform-style-discovery/SKILL.md
+    native_invocation: "$terraform-style-discovery"
+    workflow: skills/extensions/terraform-style-discovery/references/rikb-workflow.md
+    dependencies: []
+    inputs:
+      - Explicitly scoped source repositories and relevant providers
+      - Applicable repository instructions and representative Terraform code
+      - Destination project RIKB and current approved revision when present
+    outputs:
+      approved_guide: reports/terraform-style-guide.md
+      proposed_guide: reports/terraform-style/<execution_id>/terraform-style-guide.md
+      evidence: evidence/terraform-style/<execution_id>/terraform-style-analysis.md
+    routes:
+      write_or_review_terraform: Read local instructions and the applicable approved guide. Fall back to local conventions when the index has no approved scoped guide.
+      discover_or_refresh_style: Load the workflow and source skill only on an explicit discovery or refresh request. Write evidence and a proposal.
+      review_proposal: Load the selected proposal, its evidence, and the applicable approved revision when present.
+      cross_cloud_refactor: Retrieve scoped approved guidance. Use the optional native refactor skill when it is available and relevant.
+      unrelated_task: Skip this extension.
+    optional_native_refactor: "$cloud-abstraction-refactor"

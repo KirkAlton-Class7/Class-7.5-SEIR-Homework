@@ -1,0 +1,37 @@
+files:
+  - .agents/rikb.md
+  - .agents/skills/rikb-brainstorm/SKILL.md
+  - .agents/skills/rikb-health/SKILL.md
+  - .agents/skills/rikb-init/SKILL.md
+  - .agents/skills/rikb-overview/SKILL.md
+  - .agents/skills/rikb-plan/SKILL.md
+  - .agents/skills/rikb-query/SKILL.md
+  - .agents/skills/rikb-refactor/SKILL.md
+  - .agents/skills/rikb-skills/SKILL.md
+  - .agents/skills/rikb-update/SKILL.md
+  - .gitignore
+  - AGENTS.md
+  - README.md
+  - gates/1-4-verify_all_gates.py
+  - gates/What Is Azure Arc.md
+  - gates/gate1.md
+  - gates/gate2.md
+  - gates/gate3.md
+  - gates/gate4.md
+  - gates/gate5.md
+  - gates/gate6.md
+  - gates/gate7.md
+  - gates/powershell_homework.md
+  - gates/readme.md
+  - gates/verify_final_all_gates.py
+  - terraform/00-providers.tf
+  - terraform/01-backend.tf
+  - terraform/10-project-services.tf
+  - terraform/20-firewall.tf
+  - terraform/30-compute.tf
+  - terraform/40-arc.tf
+  - terraform/locals.tf
+  - terraform/outputs.tf
+  - terraform/terraform-tfvars.example
+  - terraform/tests/windows.tftest.hcl
+  - terraform/variables.tf

@@ -1,0 +1,3 @@
+id: REPO-001
+name: seir_1_cross_cloud_iam_lab
+root: "${runtime:repo_root}"

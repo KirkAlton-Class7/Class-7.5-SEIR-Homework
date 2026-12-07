@@ -3,3 +3,6 @@ terraform/*.tfvars.json
 terraform/*.plan
 *report.json
 *revocation.json
+
+# Track the lab-local RIKB and its versioned discovery history.
+!/rikb/

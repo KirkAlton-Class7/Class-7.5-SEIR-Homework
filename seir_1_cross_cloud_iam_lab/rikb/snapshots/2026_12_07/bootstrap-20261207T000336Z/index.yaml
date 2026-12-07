@@ -1,0 +1,31 @@
+artifacts:
+  - path: evidence/terraform-style/bootstrap-20261207T000336Z/terraform-style-analysis.md
+    artifact_type: evidence
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false
+  - path: reports/terraform-style/bootstrap-20261207T000336Z/terraform-style-guide.md
+    artifact_type: report
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false
+    depends_on:
+      - evidence/terraform-style/bootstrap-20261207T000336Z/terraform-style-analysis.md
+  - path: reports/repository-intelligence.md
+    artifact_type: report
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: true
+  - path: inventory/files.yaml
+    artifact_type: inventory
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: true
