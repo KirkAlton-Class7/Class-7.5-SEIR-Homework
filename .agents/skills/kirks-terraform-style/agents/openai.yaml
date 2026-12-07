@@ -1,0 +1,3 @@
+interface:
+  display_name: "Kirk's Terraform Style"
+  short_description: "Write and refactor Terraform in Kirk's Armageddon style"
