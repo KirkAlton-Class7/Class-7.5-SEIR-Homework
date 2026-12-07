@@ -1,0 +1,12 @@
+# ----------------------------------------------------------------
+# Google Cloud and RDP Inputs
+# ----------------------------------------------------------------
+project_id       = "your-project"
+network          = "your-network"
+subnetwork       = "your-subnet"
+workstation_cidr = "192.0.2.1/32"
+
+# ----------------------------------------------------------------
+# Azure Arc Inputs
+# ----------------------------------------------------------------
+subscription_id = "your-subscription-id"

@@ -1,0 +1,9 @@
+region = "us-east-1"
+identity_center_region = "us-east-1"
+vpc_id = "vpc-REPLACE"
+private_subnet_ids = ["subnet-REPLACE-A", "subnet-REPLACE-B"]
+instance_profile = "REPLACE-with-profile-name"
+security_group_ids = ["sg-REPLACE"]
+key_name = "REPLACE"
+target_account_id = "REPLACE"
+enable_operator = false

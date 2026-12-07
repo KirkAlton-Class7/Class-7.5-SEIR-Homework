@@ -1,0 +1,5 @@
+terraform/*.tfvars
+terraform/*.tfvars.json
+terraform/*.plan
+*report.json
+*revocation.json
