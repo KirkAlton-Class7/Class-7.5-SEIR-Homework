@@ -1,2 +1,2 @@
 items:
-  - Organization instance identifiers, issuer, ACS, SCIM propagation and fresh operator-session evidence are pending.
+  - Live federated sign-in, SCIM and operator gates were never exercised.

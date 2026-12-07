@@ -1,3 +1,3 @@
 items:
-  - Organization IAM Identity Center console enablement in us-west-2 is on hold at user request.
-  - After enablement, configure the approved Entra external trust and validate SAML, SCIM and operator-session gates.
+  - For a new run, follow the deployment guide and use fresh foundation outputs.
+  - Fetch new app metadata before configuring IAM Identity Center federation.

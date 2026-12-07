@@ -3,13 +3,13 @@ repository:
   id: REPO-001
   name: seir_1_aws_cross_cloud_lab
   repo_root_anchor: ${runtime:repo_root}
-  commit: 2369b0548041515cf51493d4b697d8efbb2c5d24
+  commit: ef2f0bb1256bce7f141a523721073f61b4fa7102
 analysis:
-  execution_id: aws-workload-20261207T030954Z
+  execution_id: teardown-20261207T033923Z
   execution_mode: refresh
-  analysis_date: "2026-12-07T03:09:54+00:00"
+  analysis_date: "2026-12-07T03:39:23+00:00"
   source_repository: Class-7.5-SEIR-Homework
-  source_revision: 2369b0548041515cf51493d4b697d8efbb2c5d24
+  source_revision: ef2f0bb1256bce7f141a523721073f61b4fa7102
   scope: seir_1_aws_cross_cloud_lab
 generated_artifacts:
   - path: README.md
@@ -124,6 +124,10 @@ generated_artifacts:
   - path: snapshots/2026_12_07/aws-workload-20261207T030954Z/manifest.yaml
   - path: snapshots/2026_12_07/aws-workload-20261207T030954Z/index.yaml
   - path: snapshots/2026_12_07/aws-workload-20261207T030954Z/validation.yaml
+  - path: evidence/deployment/teardown-20261207T033923Z.md
+  - path: snapshots/2026_12_07/teardown-20261207T033923Z/index.yaml
+  - path: snapshots/2026_12_07/teardown-20261207T033923Z/manifest.yaml
+  - path: snapshots/2026_12_07/teardown-20261207T033923Z/validation.yaml
 analysis_history:
   - execution_id: bootstrap-20261207T000336Z
     summary: Initial homework discovery.
@@ -136,3 +140,6 @@ analysis_history:
   - execution_id: aws-workload-20261207T030954Z
     commit: 2369b0548041515cf51493d4b697d8efbb2c5d24
     summary: Deployed AWS foundation and workload and verified Windows domain trust.
+  - execution_id: teardown-20261207T033923Z
+    commit: ef2f0bb1256bce7f141a523721073f61b4fa7102
+    summary: Verified teardown of all three stacks and both lab users.

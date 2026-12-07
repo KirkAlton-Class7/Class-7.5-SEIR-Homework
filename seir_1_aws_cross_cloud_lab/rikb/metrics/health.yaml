@@ -1,3 +1,2 @@
 items:
-  - Directory, Windows trust and tag inventory verified.
-  - Organization federation and operator session gates pending.
+  - All three managed Terraform states verified empty after teardown.

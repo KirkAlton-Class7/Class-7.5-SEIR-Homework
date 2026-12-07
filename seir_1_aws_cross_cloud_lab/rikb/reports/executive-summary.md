@@ -1,3 +1,3 @@
 # Executive summary
 
-The private Windows application in us-west-2 joined the bank directory and passed the secure-channel check. The Entra application, signing certificate and lab groups are staged. Organization IAM Identity Center enablement is the next dependency for workforce sign-in. [Lab status and gate evidence](../../README.md#deployment-status)
+The AWS and Entra lab is retired. The previous deployment verified the Windows domain join and its secure channel. The repository retains the Terraform configuration and rebuild inputs. [Lab status and evidence](../../README.md#deployment-status)
