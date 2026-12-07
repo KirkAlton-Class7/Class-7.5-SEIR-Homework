@@ -6,3 +6,8 @@ terraform/*.plan
 
 # Track the lab-local RIKB and its versioned discovery history.
 !/rikb/
+
+# Pin deployed provider versions and registry package checksums.
+!/terraform/.terraform.lock.hcl
+!/terraform-foundation/.terraform.lock.hcl
+!/terraform-entra/.terraform.lock.hcl
