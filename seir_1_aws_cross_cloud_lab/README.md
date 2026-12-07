@@ -1,31 +1,61 @@
 # Balerica Bank workforce identity
 
-From the lab root, copy `terraform/terraform-tfvars.example` to `terraform/terraform.tfvars` and fill in your environment. Authenticate to the workload providers and supply Google application-default credentials with access to the GCS state bucket. Each lab has its own state prefix. Check existing resources and import any you intend Terraform to own before applying. Use `init -reconfigure` to select this lab's prefix from an older initialized checkout.
+[![Last Commit](https://img.shields.io/github/last-commit/KirkAlton-Class7/Class-7.5-SEIR-Homework?logo=github&color=181717)](https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/commits/main)
+
+[![AWS](https://img.shields.io/badge/AWS-cloud%20provider-FF9900?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHRleHQgeD0iMiIgeT0iMTQiIGZpbGw9IndoaXRlIiBmb250LXNpemU9IjguNSIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiPkFXUzwvdGV4dD48cGF0aCBkPSJNNCAxOGM0LjggMi43IDExLjIgMi43IDE2IDAiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTguNCAxNi44bDIgLjktMS41IDEuNiIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D&logoColor=white)](https://aws.amazon.com/)
+[![Azure](https://img.shields.io/badge/Azure-cloud%20provider-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMy40IDMgNS4yIDE3LjJoNy4zbC0xLjIgMy44TDE5IDkuMmgtNi41TDEzLjQgM3pNMTAuNyA3LjkgOCAxNGgzLjZsMi4zLTQuOGgyLjFsLTIuMyAzLjdoMi41bC0yLjQgMy43LjctMi4yaC0zLjhsLTEuMi0zLjd6Ii8%2BPC9zdmc%2B&logoColor=white)](https://azure.microsoft.com/)
+
+[![Terraform - infrastructure as code](https://img.shields.io/badge/Terraform-infrastructure%20as%20code-844FBA?logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
+
+[![AWS IAM Identity Center (AWS Single Sign-On) - Workforce Identity](https://img.shields.io/badge/AWS%20IAM%20Identity%20Center%20%28AWS%20Single%20Sign--On%29-Workforce%20Identity-FF9900)](https://docs.aws.amazon.com/search/doc-search.html?searchPath=documentation&searchQuery=AWS%20IAM%20Identity%20Center%20%28AWS%20Single%20Sign-On%29)
+[![Microsoft Entra ID (formerly Azure AD) - Authentication](https://img.shields.io/badge/Microsoft%20Entra%20ID%20%28formerly%20Azure%20AD%29-Authentication-0078D4)](https://learn.microsoft.com/en-us/search/?terms=Microsoft%20Entra%20ID%20%28formerly%20Azure%20AD%29&scope=Azure)
+
+[![Documentation](https://img.shields.io/badge/Documentation-project%20guides-2563EB?logo=readthedocs&logoColor=white)](#gate-sequence)
+
+Prove that an Entra group member can operate the bank's application server, receives an access denial on a control server, and loses the bank role after group membership is revoked.
+
+The Windows computer joins `corp.balericabank.com` through AWS Managed Microsoft AD and Systems Manager. The human operator signs in through Microsoft Entra ID. SAML authenticates that user to AWS IAM Identity Center, SCIM provisions users and groups, and an AWS permission set checks the EC2 resource tags.
+
+## Before you start
+
+Identify the workload AWS account, its region and two private subnets in different availability zones. Confirm access to the Identity Center organization instance and its home region, an Entra administrator for the enterprise application, and a test member such as `chewbacca@kirkdevsecops.com`. Use the verified domain and accounts for your deployment in place of instructor examples. Gate 3 uses the organization’s external identity source, so select the designated lab organization before changing that setting.
+
+Use the [Terraform operator guide](terraform/README.md) to configure credentials, inspect the first plan and provision the foundation. The gate guides also show console and CLI creation paths. When Terraform owns an object, use the corresponding gate's *verification* steps on that object.
+
+## Gate sequence
+
+| Gates | Work | Evidence to retain |
+|---|---|---|
+| [1 · Directory](gates/gate01.md) and [2 · Domain join](gates/gate02.md) | Deploy the Standard directory, application VM, control VM and SSM join association. | Directory active in both AZs, directory DNS addresses and healthy Windows secure channel on the application host. Record the actual Windows hostname alongside its EC2 Name tag. |
+| [3 · Identity Center](gates/gate03.md), [4 · Entra app](gates/gate04.md) and [5 · SAML](gates/gate05.md) | Set up the organization instance and Entra enterprise application, exchange metadata and test portal sign-in. | Organization instance and home region, successful sign-in, and the Gates 1–5 report. |
+| [6 · SCIM](gates/gate06.md) and [7 · Workforce groups](gates/gate07.md) | Enable provisioning and confirm the lab user and workforce groups arrive in AWS. | The synchronized `AWS_Balerica_Operators` group and its test member visible in both systems. |
+| [8 · Tags](gates/gate08.md) and [9 · Permission set](gates/gate09.md) | Inspect EC2 and volume tags, then enable the operator stage in Terraform. | Group assignment to `BalericaBank-Operator` in the workload account. The app has `Project=BalericaBank` and `Environment=SEIR`. The control has `Project=OtherProject`. |
+| [10 · Allow](gates/gate10.md) and [11 · Deny](gates/gate11.md) | Sign in as the operator and test EC2 StartInstances with a dry run on each instance. | `DryRunOperation` for `BALBANK-APP01` and an authorization denial for `NOT-BALERICA-TEST01`. Save the pre-revocation report. |
+| [12 · Revocation](gates/gate12.md) | Remove the member from the Entra operator group, wait for SCIM propagation and test a fresh session. Keep the group-to-account assignment for this check. | Membership absent in both directories and the operator role unavailable on fresh login. Save the post-revocation report. |
+
+## Run the live checkers
+
+Run these commands from this lab directory at the indicated gates. Authenticate the AWS and Azure CLIs with the intended administrative read access. Set `AWS_REGION` and `SSO_REGION` to the workload and Identity Center regions. Set `OPERATOR_PROFILE` to the SSO profile signed in as the lab operator. The checker uses that separate profile for the EC2 dry runs.
 
 ```sh
-terraform -chdir=terraform init -reconfigure
-terraform -chdir=terraform validate
-terraform -chdir=terraform plan -out=lab.plan
-terraform -chdir=terraform apply lab.plan
+# After Gate 5
+python3 gates/1-5GatesChecker.py \
+  --aws-region "$AWS_REGION" --sso-region "$SSO_REGION" \
+  --user-upn chewbacca@kirkdevsecops.com --report midpoint-report.json
+
+# After Gate 11 and before removing group membership
+python3 gates/Final_All_Gates_Checker.py \
+  --aws-region "$AWS_REGION" --sso-region "$SSO_REGION" \
+  --user-upn chewbacca@kirkdevsecops.com --operator-profile "$OPERATOR_PROFILE" \
+  --report before-revocation.json
+
+# After Gate 12
+python3 gates/Final_All_Gates_Checker.py \
+  --aws-region "$AWS_REGION" --sso-region "$SSO_REGION" \
+  --user-upn chewbacca@kirkdevsecops.com --expect-revoked \
+  --report after-revocation.json
 ```
 
-Keep local settings, plans, passwords, tokens, federation secrets and unredacted identity exports out of Git. Save actual gate evidence as you work.
+The checkers use SSM SendCommand for Windows trust queries by default. An exit code of zero can include `MANUAL` results. For each one, capture the requested screenshot or session evidence. Review the [instructor’s submission requirements](gates/readme.md#student-evidence-requirements) before teardown. Redact credentials, federation tokens and unneeded personal identifiers in submissions.
 
-The copied gate guides preserve instructor example domains, regions and account IDs. Substitute your verified values in every command. Run `terraform -chdir=terraform test` for the mock plan checks.
-
-## Execution order
-
-1. Before planning, identify a default-tenancy VPC and two private subnets in distinct AZs. Verify routes and security groups for AD DNS, domain traffic and Systems Manager HTTPS. Supply an existing EC2 key pair and an instance profile containing BalericaLegacyBankEC2Role with AmazonSSMManagedInstanceCore and AmazonSSMDirectoryServiceAccess. Confirm the CLI workload account matches target_account_id. Supply TF_VAR_directory_password through your secret manager. Terraform state and saved plans can contain this password. Keep enable_operator false initially. [Gate 1 network checks](gates/gate01.md) · [Gate 2 prerequisites](gates/gate02.md)
-2. Apply the foundation. Terraform creates a Standard directory, two private EC2 instances and an SSM domain join for the application instance. Wait for the association to succeed and verify the secure channel inside Windows. Capture the directory ID, DNS IPs and actual Windows hostname. [Gate 2 evidence](gates/gate02.md)
-3. In the intended management account or delegated environment, inspect the existing IAM Identity Center organization instance and its identity source. Changing an existing identity source affects other workforce users. Use the designated class instance. [Gate 3](gates/gate03.md)
-4. Configure the Entra enterprise application and exchange SAML metadata. Confirm sign-in. Run the midpoint checker with your regions. [Gate 4](gates/gate04.md) · [Gate 5](gates/gate05.md) · [Midpoint checker](gates/1-5GatesChecker.py)
-5. Configure SCIM with the instance's endpoint and token. Provision the test user, then the three workforce groups. Verify the actual synchronized operator group in AWS. Use chewbacca@kirkdevsecops.com for the lab member after confirming it exists. [Gate 6](gates/gate06.md) · [Gate 7](gates/gate07.md)
-6. Verify project and environment tags on both instances and their volumes. Inspect any pre-existing lab-owned resources listed in Gate 8. Set enable_operator to true, supply identity_center_profile if administration requires a separate profile, and repeat plan/apply. Terraform provisions the scoped policy, permission set and group assignment. Skip duplicate create commands for these Terraform-owned objects. [Gate 8](gates/gate08.md) · [Gate 9](gates/gate09.md)
-7. Sign in with the operator SSO profile. Record the allowed target and denied control using EC2 dry runs. Then remove the test user's operator membership in Entra, wait for SCIM, refresh the session and verify revocation. Keep the permission set and group assignment for the final checker. [Gate 10](gates/gate10.md) · [Gate 11](gates/gate11.md) · [Gate 12](gates/gate12.md)
-
-```sh
-python3 gates/Final_All_Gates_Checker.py --aws-region "$AWS_REGION" --sso-region "$SSO_REGION" --user-upn chewbacca@kirkdevsecops.com --operator-profile "$OPERATOR_PROFILE" --report before-revocation.json
-python3 gates/Final_All_Gates_Checker.py --aws-region "$AWS_REGION" --sso-region "$SSO_REGION" --user-upn chewbacca@kirkdevsecops.com --expect-revoked --report after-revocation.json
-```
-
-Run the first command before revocation and the second afterward. Set both region variables and the operator profile to the actual values. Preserve the evidence and check the [submission requirements](gates/readme.md). Managed AD and EC2 incur charges while provisioned. Review a destroy plan after grading and remove only lab-owned federation objects and tokens.
+For Terraform ownership and teardown, see the [operator guide](terraform/README.md). For the repository’s recorded implementation and validation scope, see the [RIKB project profile](rikb/reports/repository-intelligence.md).
