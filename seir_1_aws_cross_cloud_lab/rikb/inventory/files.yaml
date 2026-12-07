@@ -39,3 +39,29 @@ files:
   - terraform/terraform-tfvars.example
   - terraform/tests/workforce.tftest.hcl
   - terraform/variables.tf
+  - terraform-entra/.gitignore
+  - terraform-entra/00-providers.tf
+  - terraform-entra/01-backend.tf
+  - terraform-entra/03-helper-data.tf
+  - terraform-entra/10-federation.tf
+  - terraform-entra/20-workforce.tf
+  - terraform-entra/README.md
+  - terraform-entra/locals.tf
+  - terraform-entra/outputs.tf
+  - terraform-entra/scripts/set_scim_credentials.py
+  - terraform-entra/terraform-tfvars.example
+  - terraform-entra/tests/gates.tftest.hcl
+  - terraform-entra/tests/test_scim_credentials.py
+  - terraform-entra/variables.tf
+  - terraform-foundation/.gitignore
+  - terraform-foundation/00-providers.tf
+  - terraform-foundation/01-backend.tf
+  - terraform-foundation/03-helper-data.tf
+  - terraform-foundation/10-network.tf
+  - terraform-foundation/20-private-endpoints.tf
+  - terraform-foundation/30-instance-access.tf
+  - terraform-foundation/README.md
+  - terraform-foundation/locals.tf
+  - terraform-foundation/outputs.tf
+  - terraform-foundation/tests/foundation.tftest.hcl
+  - terraform-foundation/variables.tf

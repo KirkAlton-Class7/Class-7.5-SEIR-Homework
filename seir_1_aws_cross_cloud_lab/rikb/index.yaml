@@ -51,3 +51,12 @@ artifacts:
       default_retrieval: false
     depends_on:
       - evidence/terraform-style/armageddon-20261207T004524Z/terraform-style-analysis.md
+  - path: evidence/deployment/entra-deploy-20261207T022425Z.md
+    artifact_type: evidence
+    execution_id: entra-deploy-20261207T022425Z
+    tags: [entra, deployment, aws]
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false

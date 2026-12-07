@@ -1,2 +1,4 @@
 items:
-  - Fill the inputs and review the first Terraform plan.
+  - Select the approved AWS workload account and region before billable provisioning.
+  - Enable the organization instance in its intended AWS home region and capture the service provider metadata.
+  - Complete the trust exchange, issue the AWS SCIM credential and run the staged access checks.

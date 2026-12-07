@@ -1,3 +1,3 @@
 # Engineering dashboard
 
-Static configuration and provider checks cover HCL. Cloud permissions, environment-specific inputs and gate outcomes require live verification. See validation.yaml.
+The Entra application and signing metadata are live. The AWS organization instance, workload and end-to-end access checks are pending. [Deployment evidence](../evidence/deployment/entra-deploy-20261207T022425Z.md) · [Validation](../validation.yaml)

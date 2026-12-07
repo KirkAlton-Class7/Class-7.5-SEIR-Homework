@@ -1,3 +1,4 @@
 items:
   - Initial local infrastructure implementation.
   - "armageddon-20261207T004524Z refreshed style evidence against Armageddon a9445047a37c and validated the refactored root."
+  - "entra-deploy-20261207T022425Z verified live Entra provisioning, public signing metadata and AWS organization prerequisites."
