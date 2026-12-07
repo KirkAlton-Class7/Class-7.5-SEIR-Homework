@@ -51,3 +51,13 @@ artifacts:
       default_retrieval: false
     depends_on:
       - evidence/terraform-style/armageddon-20261207T004524Z/terraform-style-analysis.md
+  - path: evidence/deployment/arc-inventory-20261207T033324Z.md
+    artifact_type: evidence
+    scope: seir_1_cross_cloud_iam_lab
+    execution_id: arc-inventory-20261207T033324Z
+    tags: [deployment, inventory, arc, teardown]
+    lifecycle:
+      state: current
+      authority: derived
+    retrieval:
+      default_retrieval: false

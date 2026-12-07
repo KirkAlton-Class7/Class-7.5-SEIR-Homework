@@ -1,3 +1,3 @@
 # Engineering dashboard
 
-Static configuration and provider checks cover HCL. Cloud permissions, environment-specific inputs and gate outcomes require live verification. See validation.yaml.
+The Arc state prefix and the named lab resources in the checked cloud environments were empty at inventory time. Historical gate evidence remains pending. [Inventory evidence](../evidence/deployment/arc-inventory-20261207T033324Z.md) · [Validation](../validation.yaml)

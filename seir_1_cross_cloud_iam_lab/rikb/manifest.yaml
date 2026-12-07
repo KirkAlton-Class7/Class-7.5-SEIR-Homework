@@ -3,15 +3,14 @@ repository:
   id: REPO-001
   name: seir_1_cross_cloud_iam_lab
   repo_root_anchor: ${runtime:repo_root}
-  commit: 8701397e2475b5468e8a8ea4b6f38f5c5c546219
+  commit: 484da40a3aaa8d69134592dc5abb0338e2bcf34e
 analysis:
-  execution_id: armageddon-20261207T004524Z
+  execution_id: arc-inventory-20261207T033324Z
   execution_mode: refresh
-  analysis_date: "2026-12-07T00:45:24+00:00"
-  source_repository: class-7-tko-group-armageddon-2
-  source_revision: a9445047a37c9e28db0b32832d6486c646451b5b
-  anchored_path: "${armageddon_repo}"
-  scope: seir_1_cross_cloud_iam_lab/terraform
+  analysis_date: "2026-12-07T03:33:24+00:00"
+  source_repository: Class-7.5-SEIR-Homework
+  source_revision: 484da40a3aaa8d69134592dc5abb0338e2bcf34e
+  scope: seir_1_cross_cloud_iam_lab
 generated_artifacts:
   - path: README.md
   - path: entities/repository.yaml
@@ -116,9 +115,17 @@ generated_artifacts:
   - path: snapshots/2026_12_07/armageddon-20261207T004524Z/terraform-style-analysis.md
   - path: snapshots/2026_12_07/armageddon-20261207T004524Z/terraform-style-guide.md
   - path: snapshots/2026_12_07/armageddon-20261207T004524Z/validation.yaml
+  - path: evidence/deployment/arc-inventory-20261207T033324Z.md
+  - path: snapshots/2026_12_07/arc-inventory-20261207T033324Z/index.yaml
+  - path: snapshots/2026_12_07/arc-inventory-20261207T033324Z/manifest.yaml
+  - path: snapshots/2026_12_07/arc-inventory-20261207T033324Z/validation.yaml
+  - path: snapshots/2026_12_07/arc-inventory-20261207T033324Z/inventory.md
 analysis_history:
   - execution_id: bootstrap-20261207T000336Z
     summary: Initial homework discovery.
   - execution_id: armageddon-20261207T004524Z
     commit: 8701397e2475b5468e8a8ea4b6f38f5c5c546219
     summary: Reviewed Armageddon and registered a proposed lab-scoped guide.
+  - execution_id: arc-inventory-20261207T033324Z
+    commit: 484da40a3aaa8d69134592dc5abb0338e2bcf34e
+    summary: Recorded scoped Arc teardown inventory.

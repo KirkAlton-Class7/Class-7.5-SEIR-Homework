@@ -1,0 +1,14 @@
+schema: rikb-validation.v1
+execution: local_and_scoped_cloud_inventory
+terraform_validate: passed
+terraform_mock_plans_passed: 2
+rikb_health: passed_with_lint_warnings
+rikb_path_portability: passed
+rikb_retrieval_policy: passed
+live_gate_evidence: pending
+latest_execution: arc-inventory-20261207T033324Z
+terraform_init: isolated_backend_disabled
+terraform_fmt: passed
+lab_source_commit: 8701397e2475b5468e8a8ea4b6f38f5c5c546219
+arc_inventory: no_matching_resources
+arc_teardown: unnecessary_in_checked_scope

@@ -1,2 +1,3 @@
 items:
   - GCP Compute Engine, Azure Arc, Entra and Azure RBAC.
+  - "arc-inventory-20261207T033324Z found no matching Arc deployment in the scoped live inventory."

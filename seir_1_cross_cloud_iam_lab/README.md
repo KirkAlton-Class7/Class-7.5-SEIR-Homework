@@ -14,6 +14,10 @@
 
 Windows Server 2025 runs on Google Compute Engine. Azure Arc represents it as a machine in Azure, Microsoft Entra ID authenticates the user, and Azure RBAC decides who can sign in. The lab ends with the server reachable over RDP and a fresh Entra login denied after its role assignment is revoked.
 
+## Deployment status
+
+The December 6, 2026 inventory found no Arc lab state or matching infrastructure in the active GCP project, either visible Azure subscription or the lab tenant. No Arc teardown was required. The shared test member was created by the AWS lab. [Inventory scope and evidence](rikb/evidence/deployment/arc-inventory-20261207T033324Z.md)
+
 ## Before Gate 1
 
 - Have a billing-enabled GCP project, an existing VPC and subnet, and access to the lab’s GCS state bucket. Verify the intended Azure subscription, Entra tenant and custom domain. The course assumes that GCP DNS hosts the verified domain.
