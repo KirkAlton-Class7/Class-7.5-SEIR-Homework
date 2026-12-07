@@ -4,6 +4,8 @@
 
 Run the commands below from this `terraform/` directory. The first apply builds the Windows domain foundation for Gates 1–2. A second apply after SCIM synchronization adds the workforce permission set and assignment for Gate 9. Return to the [lab guide](../README.md) for federation, verification and evidence.
 
+If the workload account lacks the network, EC2 role or key pair, the [optional foundation root](../terraform-foundation/README.md) creates them and exports the matching inputs. [Entra workforce setup](../terraform-entra/README.md) manages the tenant-side integration.
+
 ## Prepare the environment
 
 Use Terraform 1.11 or later with AWS provider `~> 6.46.0`. The default AWS provider uses your workload credentials. The aliased provider uses the Identity Center home region and can use a separate admin profile. The GCS backend requires Google application-default credentials with access to bucket `kirkdevsecops-terraform-state`, prefix `class-7-5/seir_1_aws_cross_cloud_lab`. [Providers](00-providers.tf) · [Backend](01-backend.tf)

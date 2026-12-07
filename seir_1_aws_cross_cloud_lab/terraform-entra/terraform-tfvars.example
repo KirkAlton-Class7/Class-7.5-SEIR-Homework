@@ -1,0 +1,20 @@
+# Confirm your intended tenant with az account show before use.
+tenant_id = "00000000-0000-4000-8000-000000000001"
+gate      = 4
+
+# Enable when pre-existing lab groups are imported before their gates.
+prestage_groups = false
+
+# Gate 5: copy the actual entity ID and ACS from AWS service-provider metadata.
+# Include all currently required Web reply URLs for this dedicated lab app.
+# saml = {
+#   entity_id  = "REPLACE_WITH_SP_ENTITY_ID"
+#   reply_urls = ["https://example.invalid/replace-with-real-aws-acs"]
+# }
+
+# Gate 6: confirm the template ID for this app and use the issued AWS endpoint.
+# scim_template_id = "aWSSingleSignon"
+# scim_credentials = {
+#   endpoint = "https://scim.us-east-1.amazonaws.com/REPLACE/scim/v2"
+#   revision = 1
+# }

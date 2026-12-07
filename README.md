@@ -16,7 +16,7 @@ Choose the identity flow you want to verify. Each lab guide starts with prerequi
 
 | Lab guide | What you prove | Terraform reference |
 |---|---|---|
-| [Balerica Bank workforce identity](seir_1_aws_cross_cloud_lab/README.md) | Entra group membership gives an operator access to the tagged AWS workload. A control instance tests the policy boundary. | [AWS inputs, stages and outputs](seir_1_aws_cross_cloud_lab/terraform/README.md) |
+| [Balerica Bank workforce identity](seir_1_aws_cross_cloud_lab/README.md) | Entra group membership gives an operator access to the tagged AWS workload. A control instance tests the policy boundary. | [AWS workload](seir_1_aws_cross_cloud_lab/terraform/README.md) · [Network foundation](seir_1_aws_cross_cloud_lab/terraform-foundation/README.md) · [Entra federation](seir_1_aws_cross_cloud_lab/terraform-entra/README.md) |
 | [GCP Windows Server and Azure Arc](seir_1_cross_cloud_iam_lab/README.md) | A user can sign in to a GCP-hosted Windows server through Azure RBAC. Removing the login role revokes access on a fresh session. | [GCP and Azure inputs and outputs](seir_1_cross_cloud_iam_lab/terraform/README.md) |
 
 ## Terraform style

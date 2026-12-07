@@ -16,6 +16,18 @@ Prove that an Entra group member can operate the bank's application server, rece
 
 The Windows computer joins `corp.balericabank.com` through AWS Managed Microsoft AD and Systems Manager. The human operator signs in through Microsoft Entra ID. SAML authenticates that user to AWS IAM Identity Center, SCIM provisions users and groups, and an AWS permission set checks the EC2 resource tags.
 
+## Deployment status
+
+The Entra tenant for `kirkdevsecops.com` contains the AWS IAM Identity Center gallery integration, the SCIM test group, the three Balerica workforce groups and the two lab members. The enterprise app requires assignments and uses SAML sign-in mode. Terraform generated and selected the signing certificate. A live refresh returned zero changes, and the published IdP metadata included the active certificate. The [Entra Terraform root](terraform-entra/README.md) owns the app settings and groups in a dedicated GCS state prefix. The two users are existing-user inputs to that root. In the deployed configuration set `gate = 4` and `prestage_groups = true` to retain the four pre-created groups before advancing the gates.
+
+The initial AWS survey found no organization IAM Identity Center instance. Enabling an organization instance requires the AWS console. The public CreateInstance API provides account instances only. Select the intended home region when enabling the organization instance, obtain its actual issuer and ACS, and use them as Gate 5 inputs. AWS also issues the inbound SCIM endpoint and bearer token through the console. Use the token only through a protected credential channel. On the deployment workstation, the verified public metadata file is at `terraform-entra/handoff/entra-idp-metadata.xml`. Use that file for the AWS IdP upload. On a fresh checkout, retrieve the current XML from the app-specific URL in the Terraform output. The two temporary passwords are in the workstation login Keychain under the service `SEIR Balerica Entra initial password`, one entry per UPN. Both accounts require a password change at first sign-in. A federated sign-in and SCIM propagation are still pending. [AWS organization enablement](https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html) · [CreateInstance scope](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_CreateInstance.html) · [AWS Entra federation procedure](https://docs.aws.amazon.com/singlesignon/latest/userguide/idp-microsoft-entra.html)
+
+| Terraform root | Ownership |
+|---|---|
+| [AWS foundation](terraform-foundation/README.md) | Optional dedicated VPC, private subnets, endpoints, instance profile and Windows key pair for an account lacking the prerequisites. |
+| [AWS workload](terraform/README.md) | Managed AD, private Windows hosts, domain join, tags and staged operator permission set. |
+| [Entra workforce](terraform-entra/README.md) | Gallery application, SAML configuration, group assignments, SCIM job and staged membership changes. |
+
 ## Before you start
 
 Identify the workload AWS account, its region and two private subnets in different availability zones. Confirm access to the Identity Center organization instance and its home region, an Entra administrator for the enterprise application, and a test member such as `chewbacca@kirkdevsecops.com`. Use the verified domain and accounts for your deployment in place of instructor examples. Gate 3 uses the organization’s external identity source, so select the designated lab organization before changing that setting.

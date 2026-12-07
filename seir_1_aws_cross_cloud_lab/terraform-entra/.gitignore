@@ -1,0 +1,4 @@
+*.plan
+*.tfvars
+*.tfvars.json
+/handoff/
