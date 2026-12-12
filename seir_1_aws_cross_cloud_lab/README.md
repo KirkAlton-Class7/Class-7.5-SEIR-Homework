@@ -18,9 +18,9 @@ The Windows computer joins `corp.balericabank.com` through AWS Managed Microsoft
 
 ## Deployment status
 
-The AWS and Entra lab has been torn down. The AWS foundation, Windows workload and Entra Terraform states are empty. Both dedicated test users are in Entra Deleted users. The previous deployment verified the Windows domain join, secure channel and authorization tags. [Teardown verification](rikb/evidence/deployment/teardown-20261207T033923Z.md) · [Windows verification](rikb/evidence/deployment/aws-workload-20261207T030954Z.md) · [Gate 8 inventory](rikb/evidence/deployment/gate08-inventory-2026-12-06.md)
+The December 6 teardown record shows empty AWS foundation, Windows workload and Entra Terraform states. It records both dedicated test users in Entra Deleted users. The previous deployment verified the Windows domain join, secure channel and authorization tags. Adding the users to Terraform is a code-only change. [Teardown verification](rikb/evidence/deployment/teardown-20261207T033923Z.md) · [Windows verification](rikb/evidence/deployment/aws-workload-20261207T030954Z.md) · [Gate 8 inventory](rikb/evidence/deployment/gate08-inventory-2026-12-06.md)
 
-To rebuild in AWS account `167140820103`, region `us-west-2`, apply the foundation first and pass the new subnet and security group IDs to the workload. For the Entra stage, use the committed tenant inputs and restore or create the dedicated test users before Gates 5 and 6. Fetch fresh IdP metadata from the recreated app before configuring trust. [Deployment and rebuild guide](deployments/us-west-2/README.md)
+To rebuild in AWS account `167140820103`, region `us-west-2`, apply the foundation first and pass the new subnet and security group IDs to the workload. The Entra root owns both dedicated test users from Gate 4 onward. Check for earlier copies before the first apply and fetch fresh IdP metadata from the recreated app before configuring trust. [Deployment and rebuild guide](deployments/us-west-2/README.md)
 
 The organization IAM Identity Center instance was never enabled. The approved home region is `us-west-2` and the intended external identity source is Entra. The console step remains on hold. SAML sign-in, SCIM propagation and operator-session checks require a future deployment. [AWS organization enablement](https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html)
 
@@ -28,11 +28,11 @@ The organization IAM Identity Center instance was never enabled. The approved ho
 |---|---|
 | [AWS foundation](terraform-foundation/README.md) | Optional dedicated VPC, private subnets, endpoints, instance profile and Windows key pair for an account lacking the prerequisites. |
 | [AWS workload](terraform/README.md) | Managed AD, private Windows hosts, domain join, tags and staged operator permission set. |
-| [Entra workforce](terraform-entra/README.md) | Gallery application, SAML configuration, group assignments, SCIM job and staged membership changes. |
+| [Entra workforce](terraform-entra/README.md) | Dedicated operator and SCIM pilot users, gallery application, SAML configuration, group assignments, SCIM job and staged membership changes. |
 
 ## Before you start
 
-Identify the workload AWS account, its region and two private subnets in different availability zones. Confirm access to the Identity Center organization instance and its home region, an Entra administrator for the enterprise application, and a test member such as `chewbacca@kirkdevsecops.com`. Use the verified domain and accounts for your deployment in place of instructor examples. Gate 3 uses the organization’s external identity source, so select the designated lab organization before changing that setting.
+Identify the workload AWS account, its region and two private subnets in different availability zones. Confirm access to the Identity Center organization instance in its home region. Verify the Entra domain and use an administrator with permission to manage the enterprise application and both lab member accounts. Gate 3 uses the organization’s external identity source, so select the designated lab organization before changing that setting. [Entra permissions and initial credentials](terraform-entra/README.md)
 
 Use the [Terraform operator guide](terraform/README.md) to configure credentials, inspect the first plan and provision the foundation. The gate guides also show console and CLI creation paths. When Terraform owns an object, use the corresponding gate's *verification* steps on that object.
 

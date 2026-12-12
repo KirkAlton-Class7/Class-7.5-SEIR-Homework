@@ -28,7 +28,7 @@ On the deployment Mac, the Managed AD administrator password is in login Keychai
 
 Each apply presents a plan for review. Always generate the workload inputs from the new foundation outputs. AWS assigns fresh resource IDs on each rebuild.
 
-For Entra, authenticate to the lab tenant, then run `terraform -chdir=terraform-entra init -reconfigure` and `terraform -chdir=terraform-entra apply -var-file=../deployments/us-west-2/entra.hcl`. Restore or create the dedicated test members before Gates 5 and 6. Retrieve fresh metadata from the new enterprise application's Terraform output before configuring trust. [Entra workforce guide](../../terraform-entra/README.md)
+For Entra, authenticate to the lab tenant and initialize with `terraform -chdir=terraform-entra init -reconfigure`. Load the two initial password inputs from your secret manager. Check active and deleted users before the first apply. Import any existing dedicated member by object ID, restoring a soft-deleted member first to retain its identity. Terraform creates missing users at Gate 4. Review `terraform -chdir=terraform-entra plan -var-file=../deployments/us-west-2/entra.hcl` and use the same inputs for apply. Retrieve fresh metadata from the enterprise application output before configuring trust. [Keychain setup and user import commands](../../terraform-entra/README.md#dedicated-members-and-initial-passwords)
 
 The operator stage stays disabled until the organization enables IAM Identity Center in `us-west-2`, configures Entra as the identity source and synchronizes the group. The organization console step is on hold. [Gate sequence and evidence](../../README.md)
 
@@ -36,6 +36,6 @@ The operator stage stays disabled until the organization enables IAM Identity Ce
 
 Save any Windows files and lab evidence you need. Destroying the workload deletes the Windows root disks and the directory. Run the workload command above with `destroy` in place of `apply` while the foundation outputs still exist. After Directory Service and EC2 release their network interfaces, run `terraform -chdir=terraform-foundation destroy -var-file=../deployments/us-west-2/foundation.hcl`.
 
-For a full identity teardown, review `terraform -chdir=terraform-entra destroy -var-file=../deployments/us-west-2/entra.hcl` for the current stage. The dedicated test users live outside Terraform. Retire those users separately if they belong exclusively to the retiring lab.
+For a full identity teardown, remove any Arc login assignments and group membership that still use the operator. Load the two initial password inputs and inspect `terraform -chdir=terraform-entra plan -destroy -var-file=../deployments/us-west-2/entra.hcl`. A full destroy releases the Entra application and groups and soft-deletes both managed members, including users imported during a rebuild. Gate 12 revokes the operator’s AWS access while retaining both accounts. [Entra teardown and Arc handoff](../../terraform-entra/README.md#teardown)
 
 The shared GCS backend retains versioned state and lock history after teardown. Those objects can incur storage charges even when all three Terraform states list zero resources. [Cloud Storage pricing](https://cloud.google.com/storage/pricing)

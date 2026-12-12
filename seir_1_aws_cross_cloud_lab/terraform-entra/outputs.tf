@@ -15,3 +15,8 @@ output "group_ids" {
   description = "Lab security group object IDs by Entra display name for directory evidence."
   value       = { for name, group in azuread_group.lab : name => group.object_id }
 }
+
+output "user_ids" {
+  description = "Entra object IDs of the operator and SCIM pilot for gate verification."
+  value       = { for key, user in azuread_user.lab : key => user.object_id }
+}

@@ -2,7 +2,29 @@
 
 Run this independent Terraform root from this directory for the Entra side of Gates 4–12. It instantiates the AWS IAM Identity Center gallery application and configures SAML mode, assignment-required sign-in and a tenant-held signing key at Gate 4. It sets the AWS entity ID, ACS reply URLs and direct operator app assignment at Gate 5. Later gates manage the SCIM pilot, workforce groups, app assignments and operator membership.
 
-The root reads existing dedicated member users by UPN. Create or verify `chewbacca@kirkdevsecops.com` for Gate 5 and a separate `scimtest@kirkdevsecops.com` member with given name and surname for Gate 6. Override these variables if the lab uses other dedicated members. Passwords and recovery material stay in the identity administrator’s workflow. AWS instance creation, identity source selection, AWS identity store matching and live user sessions follow the [AWS operator guide](../terraform/README.md) and [gate sequence](../README.md).
+The root owns two dedicated Entra members throughout Gates 4–12. App assignments and group membership follow the selected gate. AWS instance creation, identity source selection, AWS identity store matching and live user sessions follow the AWS operator guide. [AWS operator guide](../terraform/README.md) · [Gate sequence](../README.md)
+
+## Dedicated members and initial passwords
+
+| Terraform address | Default user principal name (UPN) | Display name | Used for |
+|---|---|---|---|
+| `azuread_user.lab["operator"]` | `chewbacca@kirkdevsecops.com` | Chewbacca | Direct SAML sign-in at Gate 5, operator group access and revocation. |
+| `azuread_user.lab["scim_probe"]` | `scimtest@kirkdevsecops.com` | SCIM Test | Gate 6 provisioning pilot, with given name `SCIM` and surname `Test`. |
+
+For a different verified domain, set `operator_upn` and `scim_probe_upn` to two distinct lab-only accounts. Use a directory identity with user-management permissions in addition to permissions for the enterprise application and groups. For the user resources, the provider documents the User Administrator role for a signed-in administrator or the Graph application permission `User.ReadWrite.All` for a service principal. [AzureAD user resource and permissions](https://registry.terraform.io/providers/hashicorp/azuread/3.10.0/docs/resources/user)
+
+Generate a different strong temporary password for each user in your secret manager. On the deployment Mac, save them as separate generic passwords in Keychain under service `SEIR Balerica Entra initial password`, with each user’s UPN as the account. Load both required inputs in the shell you use for Terraform. If you override the UPNs, use those account names in the lookups.
+
+```sh
+set +x
+TF_VAR_operator_initial_password="$(security find-generic-password -s 'SEIR Balerica Entra initial password' -a 'chewbacca@kirkdevsecops.com' -w)" &&
+  TF_VAR_scim_probe_initial_password="$(security find-generic-password -s 'SEIR Balerica Entra initial password' -a 'scimtest@kirkdevsecops.com' -w)" &&
+  export TF_VAR_operator_initial_password TF_VAR_scim_probe_initial_password
+```
+
+New users must change their temporary password at first sign-in. Terraform ignores later password changes, so importing an active user preserves its password and subsequent Entra rotations stay in effect. Use the initial values for Terraform operations and the user’s current credential for sign-in. The root outputs object IDs through `terraform output -json user_ids`. It has no password outputs.
+
+The inputs are sensitive. Terraform redacts them in normal CLI output and can still store them in state and saved plans. Restrict access to the GCS backend, its stored versions and any saved plans. Keep credentials, state and plans out of Git and lab evidence. When finished, run `unset TF_VAR_operator_initial_password TF_VAR_scim_probe_initial_password`. [Terraform sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
 
 ## Initialize and adopt existing objects
 
@@ -13,7 +35,18 @@ terraform init
 terraform validate
 ```
 
-Before the first plan, identify lab-owned objects already present in the tenant. Import every matching managed object. Duplicate names can make directory evidence ambiguous. Confirm both the gallery template and service principal object IDs before importing. The supported AWS workforce gallery template is `21ed01d2-ec13-4e9e-86c1-cd546719ebc4`. The application registration object ID differs from its client ID.
+Before the first apply, check the intended tenant’s **Users** and **Deleted users** for each dedicated account. Verify the UPN, member type and original object ID before adopting an active member. If the original member is soft-deleted, restore it from **Deleted users** during Entra’s 30-day recovery window, confirm it is active, then import it. This preserves the object ID used in downstream assignments. Rebuilding requires no permanent deletion. If neither an active nor a restorable dedicated member exists, let Terraform create it and use the new object ID for downstream grants. If a UPN belongs to another person or application, resolve the collision before applying. [Microsoft Entra user restoration](https://learn.microsoft.com/en-us/entra/fundamentals/users-restore)
+
+From this root, import only confirmed active lab members missing from this Terraform state. The commands below use the committed tenant file. For another tenant, pass its matching variable file and IDs. Run `terraform plan` with the same inputs and confirm it keeps imported IDs and passwords before applying.
+
+```sh
+terraform import -var-file=../deployments/us-west-2/entra.hcl \
+  'azuread_user.lab["operator"]' "/users/$OPERATOR_OBJECT_ID"
+terraform import -var-file=../deployments/us-west-2/entra.hcl \
+  'azuread_user.lab["scim_probe"]' "/users/$SCIM_PROBE_OBJECT_ID"
+```
+
+For an existing gallery app, confirm both the application and service principal object IDs before import. The supported AWS workforce gallery template is `21ed01d2-ec13-4e9e-86c1-cd546719ebc4`. The application registration object ID differs from its client ID.
 
 ```sh
 terraform import azuread_application_from_template.identity_center \
@@ -27,12 +60,12 @@ For the four existing lab groups, set `prestage_groups = true` before import. Re
 
 | Gate input | Managed action and checkpoint |
 |---|---|
-| 4 | Create or adopt the gallery enterprise app. Import an existing active SAML signing certificate or review the proposed new certificate before apply. Verify the public certificate in the app-specific metadata URL returned by `terraform output -json enterprise_application`. |
+| 4 | Create or adopt both dedicated users and the gallery enterprise app. Check the user object IDs with `terraform output -json user_ids`. Import an existing active SAML signing certificate or review the proposed new certificate before apply. Verify the public certificate in the app-specific metadata URL returned by `terraform output -json enterprise_application`. |
 | 5 | Supply `saml.entity_id` and `saml.reply_urls` from the intended AWS organization instance’s SP metadata. Web reply URLs are managed as a complete set. Configure the AWS identity source using the app-specific metadata URL in the output. Verify UPN NameID and exact AWS username, then test direct SAML sign-in. |
 | 6 | Add the dedicated SCIM pilot group/member and its app assignment. Supply `scim_template_id`, the AWS endpoint and the corresponding token as below. Verify the pilot user and group appear in the Identity Store. |
 | 7 | Create/adopt the three workforce groups and assign them to the app. Verify the direct operator membership and synchronized group. The temporary Gate 5 direct assignment remains for this transition. |
 | 8–11 | Advance to 8 after verifying the group path to remove only the temporary direct app assignment. Enable the AWS permission set in the workload root at Gate 9, then record allow/deny evidence for the operator before moving on. |
-| 12 | Remove the test user’s operator membership. The group and group-to-app/account assignments remain. Wait for SCIM and prove denial in a fresh AWS session. |
+| 12 | Remove the test user’s operator membership. Both users, the group and the group-to-app/account assignments remain. Wait for SCIM and prove denial in a fresh AWS session. |
 
 Use the gallery’s enabled role named `User` for all app assignments. The internal `msiam_access` role has a different function. The role can be overridden with a verified user-assignable ID if the app template changes. Scope applies only to the pilot and assigned principals. Review existing grants for unrelated memberships or direct assignments on an adopted app before relying on revocation results.
 
@@ -60,6 +93,10 @@ terraform import 'azuread_synchronization_job.scim[0]' \
 ```
 
 The temporary direct grant uses `azuread_app_role_assignment.operator[0]`; its import ID has the same form as group app assignments. The probe membership uses `azuread_group_member.scim_probe[0]`. An app assignment ID is distinct from the app role ID. Keep one owner per property and confirm the plan retains any existing trust before applying. [Application template imports](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/application_from_template) · [App role assignment imports](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/app_role_assignment)
+
+## Teardown
+
+If the Arc lab shares Chewbacca, complete its login tests and remove its direct grants and group membership before destroying this root. Capture the user IDs, then review the full destroy plan with the same stage inputs. Destroy soft-deletes both managed users, including imported users, and removes the application and groups this root owns. Leave soft-deleted users in Entra’s recovery window. [Deployment teardown order](../deployments/us-west-2/README.md#teardown-order) · [Arc cleanup](../../seir_1_cross_cloud_iam_lab/terraform/README.md#after-grading)
 
 ## Offline checks
 

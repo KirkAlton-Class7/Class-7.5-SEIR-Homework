@@ -21,16 +21,40 @@ variable "gate" {
 variable "operator_upn" {
   type        = string
   default     = "chewbacca@kirkdevsecops.com"
-  description = "Existing member user for the operator login and revocation tests."
+  description = "UPN of the Terraform-managed member for operator login and revocation tests."
 }
 
 variable "scim_probe_upn" {
   type        = string
   default     = "scimtest@kirkdevsecops.com"
-  description = "Separate Gate 6 pilot user with given name, surname and UPN."
+  description = "UPN of the Terraform-managed member for the Gate 6 SCIM pilot."
   validation {
     condition     = lower(var.scim_probe_upn) != lower(var.operator_upn)
     error_message = "Use a different member for the SCIM pilot and operator."
+  }
+}
+
+variable "operator_initial_password" {
+  type        = string
+  sensitive   = true
+  nullable    = false
+  description = "Temporary password for creation of the operator. Supply from the lab secret store."
+
+  validation {
+    condition     = length(var.operator_initial_password) >= 8 && length(var.operator_initial_password) <= 256
+    error_message = "Supply an operator password of 8 to 256 characters that meets the tenant policy."
+  }
+}
+
+variable "scim_probe_initial_password" {
+  type        = string
+  sensitive   = true
+  nullable    = false
+  description = "Temporary password for creation of the SCIM pilot. Supply from the lab secret store."
+
+  validation {
+    condition     = length(var.scim_probe_initial_password) >= 8 && length(var.scim_probe_initial_password) <= 256 && var.scim_probe_initial_password != var.operator_initial_password
+    error_message = "Supply a distinct SCIM pilot password of 8 to 256 characters that meets the tenant policy."
   }
 }
 

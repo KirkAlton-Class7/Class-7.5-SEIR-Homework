@@ -7,6 +7,25 @@ locals {
   probe_group    = "AWS_SCIM_Gate06_Test"
   operator_group = "AWS_Balerica_Operators"
 
+  lab_users = {
+    operator = {
+      upn          = var.operator_upn
+      display_name = "Chewbacca"
+      given_name   = "Chewbacca"
+      surname      = "Balerica"
+    }
+    scim_probe = {
+      upn          = var.scim_probe_upn
+      display_name = "SCIM Test"
+      given_name   = "SCIM"
+      surname      = "Test"
+    }
+  }
+  initial_passwords = {
+    operator   = var.operator_initial_password
+    scim_probe = var.scim_probe_initial_password
+  }
+
   workforce_groups = toset(["AWS_Balerica_ReadOnly", local.operator_group, "AWS_Balerica_Admins"])
   assigned_groups = setunion(
     var.gate >= 6 ? toset([local.probe_group]) : toset([]),

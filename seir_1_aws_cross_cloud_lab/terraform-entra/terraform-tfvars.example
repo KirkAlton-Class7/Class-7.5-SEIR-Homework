@@ -2,6 +2,12 @@
 tenant_id = "00000000-0000-4000-8000-000000000001"
 gate      = 4
 
+# Both accounts are managed from Gate 4. Override for another verified domain.
+# operator_upn   = "chewbacca@kirkdevsecops.com"
+# scim_probe_upn = "scimtest@kirkdevsecops.com"
+# Supply TF_VAR_operator_initial_password and TF_VAR_scim_probe_initial_password
+# from the secret manager in your shell. Keep password values out of this file.
+
 # Enable when pre-existing lab groups are imported before their gates.
 prestage_groups = false
 

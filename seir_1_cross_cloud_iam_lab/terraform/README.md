@@ -2,7 +2,7 @@
 
 [![Terraform - infrastructure as code](https://img.shields.io/badge/Terraform-infrastructure%20as%20code-844FBA?logo=terraform&logoColor=white)](https://developer.hashicorp.com/terraform)
 
-Run these commands from this `terraform/` directory. The root enables the Compute Engine API, creates the Windows VM and RDP firewall rule, and creates the Azure resource group used later for Arc onboarding. The guest agent, login extension, Entra identities and role assignments are configured in the [seven lab gates](../README.md#gate-sequence).
+Run these commands from this `terraform/` directory. The root enables the Compute Engine API, creates the Windows VM and RDP firewall rule, and creates the Azure resource group used later for Arc onboarding. The gates cover the guest agent, login extension, Entra identities and role assignments. Gate 4 can reuse the operator managed by the AWS lab. [Seven lab gates](../README.md#gate-sequence)
 
 ## Select inputs and credentials
 
@@ -61,4 +61,6 @@ One plan checks the RDP source range and VM tag. The other supplies `0.0.0.0/0` 
 
 ## After grading
 
-Preserve your final report and screenshots first. Disconnect the Arc guest and remove the lab-owned identity and RBAC objects created during the gates. Review `terraform plan -destroy` for the remaining Terraform-owned resources. Deleting a resource group can delete its contents, including resources created outside Terraform. Resolve any shared or imported group ownership before approving destruction. The Compute Engine API stays enabled when the root is destroyed. [API lifecycle](10-project-services.tf)
+Preserve your final report and screenshots first. Disconnect the Arc guest and remove its lab-owned roles, group membership and other Arc-only identity objects. If Gate 4 reused the AWS lab’s operator, leave that user for its owning Entra root. Complete the Arc login tests and remove those grants before destroying the AWS identity stack. [AWS Entra teardown](../../seir_1_aws_cross_cloud_lab/terraform-entra/README.md#teardown)
+
+Review `terraform plan -destroy` for the remaining Terraform-owned resources. Deleting a resource group can delete its contents, including resources created outside Terraform. Resolve any shared or imported group ownership before approving destruction. The Compute Engine API stays enabled when the root is destroyed. [API lifecycle](10-project-services.tf)
