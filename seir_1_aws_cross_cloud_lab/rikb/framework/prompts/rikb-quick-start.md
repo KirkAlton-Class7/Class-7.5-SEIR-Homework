@@ -6,7 +6,10 @@ First install host skills as described in [Codex integration](../rikb-codex-skil
 
 - “Check this repository's RIKB health.”
 - “Refresh the knowledge base after these changes and preserve its history.”
-- “What depends on this component? Cite the source evidence.”
+- “Compare crew ordering in the original app and its serverless version.”
+- “If we rename this event field, which consumers and stored records are affected?”
+- “Trace one finding from the correlation agent to the response agent. Show the handoffs.”
+- “Write a runbook for restoring this service using the repository's scripts.”
 - “Correct this stale fact in the RIKB.”
 
 The slash examples below are RIKB text conventions when passed to the agent, not native command registrations. A knowledge lookup is read-only; a request to correct knowledge authorizes the relevant update workflow.

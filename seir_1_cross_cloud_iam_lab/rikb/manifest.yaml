@@ -3,13 +3,13 @@ repository:
   id: REPO-001
   name: seir_1_cross_cloud_iam_lab
   repo_root_anchor: ${runtime:repo_root}
-  commit: 484da40a3aaa8d69134592dc5abb0338e2bcf34e
+  commit: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
 analysis:
-  execution_id: arc-inventory-20261207T033324Z
+  execution_id: framework-refresh-20261213T182615Z
   execution_mode: refresh
-  analysis_date: "2026-12-07T03:33:24+00:00"
+  analysis_date: "2026-12-13T18:26:15+00:00"
   source_repository: Class-7.5-SEIR-Homework
-  source_revision: 484da40a3aaa8d69134592dc5abb0338e2bcf34e
+  source_revision: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
   scope: seir_1_cross_cloud_iam_lab
 generated_artifacts:
   - path: README.md
@@ -120,6 +120,28 @@ generated_artifacts:
   - path: snapshots/2026_12_07/arc-inventory-20261207T033324Z/manifest.yaml
   - path: snapshots/2026_12_07/arc-inventory-20261207T033324Z/validation.yaml
   - path: snapshots/2026_12_07/arc-inventory-20261207T033324Z/inventory.md
+  - path: evidence/framework-refresh-20261213T182615Z.yaml
+  - path: framework/skills/adapters/rikb-brainstorm/README.md
+  - path: framework/skills/adapters/rikb-compare/README.md
+  - path: framework/skills/adapters/rikb-compare/SKILL.md
+  - path: framework/skills/adapters/rikb-health/README.md
+  - path: framework/skills/adapters/rikb-impact/README.md
+  - path: framework/skills/adapters/rikb-impact/SKILL.md
+  - path: framework/skills/adapters/rikb-init/README.md
+  - path: framework/skills/adapters/rikb-overview/README.md
+  - path: framework/skills/adapters/rikb-plan/README.md
+  - path: framework/skills/adapters/rikb-query/README.md
+  - path: framework/skills/adapters/rikb-refactor/README.md
+  - path: framework/skills/adapters/rikb-skills/README.md
+  - path: framework/skills/adapters/rikb-update/README.md
+  - path: framework/skills/extensions/repository-make-runbook/README.md
+  - path: framework/skills/extensions/repository-make-runbook/SKILL.md
+  - path: framework/skills/extensions/repository-make-runbook/references/rikb-workflow.md
+  - path: framework/skills/extensions/terraform-style-discovery/README.md
+  - path: snapshots/2026_12_13/framework-refresh-20261213T182615Z/evidence.yaml
+  - path: snapshots/2026_12_13/framework-refresh-20261213T182615Z/index.yaml
+  - path: snapshots/2026_12_13/framework-refresh-20261213T182615Z/manifest.yaml
+  - path: snapshots/2026_12_13/framework-refresh-20261213T182615Z/validation.yaml
 analysis_history:
   - execution_id: bootstrap-20261207T000336Z
     summary: Initial homework discovery.
@@ -129,3 +151,7 @@ analysis_history:
   - execution_id: arc-inventory-20261207T033324Z
     commit: 484da40a3aaa8d69134592dc5abb0338e2bcf34e
     summary: Recorded scoped Arc teardown inventory.
+  - execution_id: framework-refresh-20261213T182615Z
+    previous_execution_id: arc-inventory-20261207T033324Z
+    commit: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
+    summary: Verified the Arc gate identity handoff against source and reconciled the RIKB upgrade.

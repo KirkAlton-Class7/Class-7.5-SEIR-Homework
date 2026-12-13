@@ -35,3 +35,17 @@ files:
   - terraform/terraform-tfvars.example
   - terraform/tests/windows.tftest.hcl
   - terraform/variables.tf
+  - .agents/skills/rikb-brainstorm/README.md
+  - .agents/skills/rikb-compare/README.md
+  - .agents/skills/rikb-compare/SKILL.md
+  - .agents/skills/rikb-health/README.md
+  - .agents/skills/rikb-impact/README.md
+  - .agents/skills/rikb-impact/SKILL.md
+  - .agents/skills/rikb-init/README.md
+  - .agents/skills/rikb-overview/README.md
+  - .agents/skills/rikb-plan/README.md
+  - .agents/skills/rikb-query/README.md
+  - .agents/skills/rikb-refactor/README.md
+  - .agents/skills/rikb-skills/README.md
+  - .agents/skills/rikb-update/README.md
+  - terraform/README.md

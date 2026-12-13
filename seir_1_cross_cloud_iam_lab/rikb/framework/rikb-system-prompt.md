@@ -120,7 +120,7 @@ Use `rikb-skill-interface.md` and `skills/core-skills.yaml` as the canonical com
 
 Slash commands are a front door into existing RIKB skills, prompts, protocols, and workflows. They are not a separate command architecture.
 
-Normal natural-language interaction remains valid. For Terraform style tasks, follow the route in the [skill extension registry](skills/extensions.yaml). Load approved guidance for routine work, or use the linked skill and workflow for explicit discovery. Read binding local instructions first.
+Normal natural-language interaction remains valid. For Terraform style tasks, follow the route in the [skill extension registry](skills/extensions.yaml). Load approved guidance for routine work, or use the linked skill and workflow for explicit discovery. For requests to write or revise an operator runbook, use the runbook extension to locate the owning guide and verify the procedure against its entry point. Read binding local instructions first.
 
 Core command examples:
 
@@ -135,6 +135,9 @@ Core command examples:
 - `/overview`
 - `/brainstorm`
 - `/plan`
+- `/compare`
+- `/impact`
+- `/query/trace-flow`
 - `/safe/refactor`
 
 `rikb-` is the canonical namespace for RIKB skills. It may be omitted when the shortened command is registered or unambiguous.

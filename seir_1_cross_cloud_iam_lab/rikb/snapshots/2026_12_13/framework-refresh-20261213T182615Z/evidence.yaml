@@ -1,0 +1,54 @@
+id: EVID-001
+execution_id: framework-refresh-20261213T182615Z
+observed_at: '2026-12-13T18:26:15+00:00'
+repository: seir_1_cross_cloud_iam_lab
+source_revision: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
+previous_execution_id: arc-inventory-20261207T033324Z
+previous_source_revision: 484da40a3aaa8d69134592dc5abb0338e2bcf34e
+source_review:
+  method: Static review of committed lab source and gate documentation. Runtime
+    observations remain attributed to the previous lab execution.
+  observations:
+  - Gate 4 can reuse the operator managed by the AWS Entra Terraform root for a
+    joint run. A standalone Arc run uses a separate dedicated member.
+  - The Terraform declarations cover the Windows Compute Engine VM, its RDP firewall
+    rule and the Azure resource group. Guest Arc onboarding, directory membership
+    and machine-scoped role assignments are gate procedures.
+  sources:
+  - repo_relative_path: README.md
+    locator: Gate sequence, Gate 4
+    sha256: e8ba44982ff1a41e0514f01dae5af62fe2d152be832e91521550a7d508a92b7b
+  - repo_relative_path: terraform/README.md
+    locator: Provision the Windows host and Azure resource group
+    sha256: e02bf15521962286d93f58542726e6d375afcb9c161ae794c05b9ce0f0d1151d
+  - repo_relative_path: terraform/20-firewall.tf
+    locator: google_compute_firewall.allow_rdp
+    sha256: 02be37a6fb32bdf2819c8a4fbeebed6490ac6e2e6c107a3647dbbf1b01967b11
+  - repo_relative_path: terraform/30-compute.tf
+    locator: google_compute_instance.windows
+    sha256: d677388d0f986ca7e46322c0365aad4ea029f2af6d768e907ddcac8bf3d455dd
+  - repo_relative_path: terraform/40-arc.tf
+    locator: azurerm_resource_group.arc
+    sha256: 22f6b723686184765a43780ed2dde2257f3ea5cf6c4a525313e75cdde9fc820f
+framework_upgrade:
+  method: Compared both installation records, verified installed file hashes, resolved
+    registered adapter and extension paths, and compared host adapters with their
+    framework sources.
+  installation_record:
+    repo_relative_path: rikb/framework/installation.json
+    previous_sha256: b81a715280d38ad7922d553b4561411f5957bb6d10149fe9a0186bea6ba4184b
+    current_sha256: 19256857234c320d7e398008b10b28a0b10168878ba6f2019268f7bcadbfb6ca
+  managed_files_before: 76
+  managed_files_after: 106
+  managed_files_added: 30
+  managed_files_replaced: 13
+  core_adapters: 11
+  registered_extensions:
+  - terraform-style-discovery
+  - repository-make-runbook
+  capabilities:
+  - The compare and impact adapters are available in the lab.
+  - The query adapter includes flow tracing. The extension registry routes operator
+    runbooks.
+  scope: Host routing, managed methodology and lab knowledge. Runtime gate evidence
+    retains its original dates.

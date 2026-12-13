@@ -108,6 +108,7 @@ tiers:
       - load path-policy.yaml only when path resolution, portability, source-of-truth selection, or generated artifacts are relevant
       - select approximately 1-3 relevant indexed artifacts
       - For Terraform style tasks, follow the extension registry linked from skills/core-skills.yaml. Routine work selects only applicable approved guidance.
+      - For operator runbooks, follow the runbook extension to locate the owning guide and the current executable entry point.
       - prefer metadata-based selection over directory traversal
       - inspect authoritative source files before expanding RIKB context
     must_not:

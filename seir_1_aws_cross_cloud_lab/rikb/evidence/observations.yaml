@@ -1,2 +1,3 @@
 items:
   - AWS Managed Microsoft AD, EC2, SSM and IAM Identity Center.
+  - "The Entra Terraform root manages both the operator and the SCIM pilot as directory members. Gate 12 removes operator group membership while retaining both accounts. A full destroy includes both users."

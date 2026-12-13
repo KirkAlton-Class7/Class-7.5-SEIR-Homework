@@ -1,0 +1,54 @@
+id: EVID-001
+execution_id: framework-refresh-20261213T182615Z
+observed_at: '2026-12-13T18:26:15+00:00'
+repository: seir_1_aws_cross_cloud_lab
+source_revision: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
+previous_execution_id: teardown-20261207T033923Z
+previous_source_revision: ef2f0bb1256bce7f141a523721073f61b4fa7102
+source_review:
+  method: Static review of committed lab source and gate documentation. Runtime
+    observations remain attributed to the previous lab execution.
+  observations:
+  - The Entra Terraform root manages both the operator and the SCIM pilot as directory
+    members. Gate 12 removes operator group membership while retaining both accounts.
+    A full destroy includes both users.
+  - The operator has a direct application assignment at gates 5 through 7 and group
+    membership at gates 7 through 11. The SCIM pilot joins the probe group from
+    gate 6. The declared user resources have no gate condition. The deployment guide
+    documents state storage retained after teardown.
+  sources:
+  - repo_relative_path: terraform-entra/20-workforce.tf
+    locator: azuread_user.lab, azuread_group_member.operator, azuread_group_member.scim_probe,
+      azuread_app_role_assignment.operator
+    sha256: 1f9564dbb117adef65ab507b755c5fd55b63fecdd5ad45166882ae7816f15932
+  - repo_relative_path: terraform-entra/locals.tf
+    locator: local.lab_users, local.assigned_groups
+    sha256: f92de2f665eb5910efe0d091c2e1e904db298bee64329cd381be24e8117b4175
+  - repo_relative_path: terraform-entra/tests/gates.tftest.hcl
+    locator: direct_operator_sign_in, scim_pilot, operator_group_verification, operator_access
+    sha256: 6cb1eec57abda6db5df8415993538004c64305d099b42ca0b5868eea01872b54
+  - repo_relative_path: deployments/us-west-2/README.md
+    locator: Teardown guidance and GCS backend retention
+    sha256: 2ab54d5bfedfae7d8eae48186a3c8a514d3ae867f1dac2491116ac6015fed095
+framework_upgrade:
+  method: Compared both installation records, verified installed file hashes, resolved
+    registered adapter and extension paths, and compared host adapters with their
+    framework sources.
+  installation_record:
+    repo_relative_path: rikb/framework/installation.json
+    previous_sha256: b81a715280d38ad7922d553b4561411f5957bb6d10149fe9a0186bea6ba4184b
+    current_sha256: 19256857234c320d7e398008b10b28a0b10168878ba6f2019268f7bcadbfb6ca
+  managed_files_before: 76
+  managed_files_after: 106
+  managed_files_added: 30
+  managed_files_replaced: 13
+  core_adapters: 11
+  registered_extensions:
+  - terraform-style-discovery
+  - repository-make-runbook
+  capabilities:
+  - The compare and impact adapters are available in the lab.
+  - The query adapter includes flow tracing. The extension registry routes operator
+    runbooks.
+  scope: Host routing, managed methodology and lab knowledge. Runtime gate evidence
+    retains its original dates.

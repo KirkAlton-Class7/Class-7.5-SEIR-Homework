@@ -1,5 +1,5 @@
 rikb_skill_registry:
-  version: "1.1"
+  version: "1.2"
   owner: golden_rikb
   purpose: "Canonical Golden RIKB slash command, skill, alias, modifier, and workflow registry."
 
@@ -253,7 +253,9 @@ core_skills:
     user_command: "/query"
     aliases:
       - "/rikb-query"
-    purpose: "Answer a focused repository question using targeted RIKB and source evidence."
+    purpose: "Answer a focused repository question or trace an existing flow using targeted RIKB and source evidence."
+    arguments:
+      trace-flow: "Follow one request, event, or record from its source through each verified handoff."
     execution_mode: focused
     accepts_modifiers: false
     backing_artifacts:
@@ -265,7 +267,47 @@ core_skills:
       - "Cite evidence and identify stale, conflicting, or missing knowledge."
       - "Keep questions read-only unless the user requests knowledge updates."
 
+  - id: SKILL-010
+    canonical_name: rikb-compare
+    source_skill: "skills/adapters/rikb-compare/SKILL.md"
+    codex_skill: ".agents/skills/rikb-compare/SKILL.md"
+    user_command: "/compare"
+    aliases:
+      - "/rikb-compare"
+    purpose: "Compare observable behavior across named implementations or revisions against the user's parity criteria."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb-integrity-model.md"
+      - "retrieval-policy.yaml"
+    expected_behavior:
+      - "Identify each target and the behaviors expected to match."
+      - "Cite both sides for each result. Separate observed behavior, source evidence, intentional differences and unresolved checks."
+      - "Report the comparison without changing either target."
+
+  - id: SKILL-011
+    canonical_name: rikb-impact
+    source_skill: "skills/adapters/rikb-impact/SKILL.md"
+    codex_skill: ".agents/skills/rikb-impact/SKILL.md"
+    user_command: "/impact"
+    aliases:
+      - "/rikb-impact"
+    purpose: "Trace a proposed change from its contract to affected consumers, evidence gaps and focused checks."
+    execution_mode: focused
+    accepts_modifiers: false
+    backing_artifacts:
+      - "rikb-integrity-model.md"
+      - "retrieval-policy.yaml"
+    expected_behavior:
+      - "Identify the changed contract and verify each direct and downstream dependency."
+      - "Explain the effect on each consumer, including compatibility for existing data when applicable."
+      - "Report unverified consumers and the checks needed before implementation."
+
 composition_examples:
+  - invocation: "/query/trace-flow"
+    resolves_to:
+      skill: rikb-query
+      arguments: ["trace-flow"]
   - invocation: "/safe-refactor"
     resolves_to:
       modifier: safe

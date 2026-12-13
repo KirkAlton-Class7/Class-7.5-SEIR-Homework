@@ -9,3 +9,5 @@ The optional AWS network foundation, workload and Entra workforce use three Terr
 [Historical AWS deployment evidence](../evidence/deployment/aws-workload-20261207T030954Z.md) records the deployed resources and the Windows trust check.
 
 [Teardown verification](../evidence/deployment/teardown-20261207T033923Z.md) records the latest cloud state.
+
+The Entra Terraform root manages both the operator and the SCIM pilot as directory members. Gate 12 removes operator group membership while retaining both accounts. A full destroy includes both users. [Source review and RIKB upgrade](../evidence/framework-refresh-20261213T182615Z.yaml)

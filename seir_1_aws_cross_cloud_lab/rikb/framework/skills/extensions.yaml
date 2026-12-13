@@ -22,3 +22,20 @@ extensions:
       cross_cloud_refactor: Retrieve scoped approved guidance. Use the optional native refactor skill when it is available and relevant.
       unrelated_task: Skip this extension.
     optional_native_refactor: "$cloud-abstraction-refactor"
+  repository-make-runbook:
+    owner: repository-make-runbook
+    source_skill: skills/extensions/repository-make-runbook/SKILL.md
+    native_invocation: "$repository-make-runbook"
+    workflow: skills/extensions/repository-make-runbook/references/rikb-workflow.md
+    dependencies: []
+    inputs:
+      - Target project, operator task, starting state and desired outcome
+      - Owning instructions, entry points and existing operator documentation
+      - Relevant project RIKB evidence when available
+    outputs:
+      runbook: The owning operator guide or the user's requested document
+      verification: Checks exercised, steps verified by inspection and remaining operator checks
+    routes:
+      write_or_update_runbook: Read the workflow and portable source skill for the requested procedure.
+      locate_existing_instructions: Use focused lookup to link the owning runbook.
+      unrelated_task: Skip this extension.

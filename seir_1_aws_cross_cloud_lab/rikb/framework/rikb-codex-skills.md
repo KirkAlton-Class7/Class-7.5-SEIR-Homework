@@ -29,6 +29,8 @@ The core registry links to [domain skill extensions](skills/extensions.yaml). Th
 
 Native Codex discovery is separate. On the authoring machine, `~/.agents/skills/terraform-style-discovery` can link to Golden's canonical package. Before replacing a standalone install, compare the complete package and move the original to a backup directory outside `~/.agents/skills/`. Verify the link and native skill listing. To restore, unlink the global entry after checking it still points to Golden, then move the backed-up directory back. Keep global links and machine-specific locations out of committed framework references.
 
+For personal Codex discovery, the compare, impact and query adapters can link directly to Golden's maintained adapter folders. They resolve the named target separately from the framework that supplies their instructions. Existing project installations keep their pinned versions until upgraded. The native runbook skill also works in repositories without a RIKB.
+
 ## Bootstrap and refresh integration
 
 After installing, the initialization agent must still create real repository intelligence. Register `framework/installation.json`, methodology, schemas, tools, and local policies in `rikb/index.yaml` and `manifest.yaml` using RIKB-relative paths. Use `artifact_type: framework` for methodology assets and `tool` for validators. Mark detailed framework assets and historical snapshots `default_retrieval: false` with purpose/tags and appropriate retrieval cost so ordinary questions do not load the entire framework. Host `.agents/skills` and instruction paths belong in `inventory/files.yaml` as repository-relative paths, not invented RIKB-relative paths. Reconcile metadata when skill installation changes.
@@ -51,7 +53,14 @@ Health is read-only unless repairs are requested. Existing authorization to repa
 
 ## Useful capabilities
 
-The eight existing workflows now have Codex adapters: discovery, initialization, update, health, refactor, overview, brainstorm, and planning. `rikb-query` adds focused evidence retrieval for everyday questions without forcing a full overview or mutation. Use `rikb-update` for corrections and extensions, and `rikb-health` for all validators; separate “snapshot,” “path check,” or “refresh” skills would duplicate existing ownership.
+| What you want to know | Codex invocation |
+| --- | --- |
+| Does this behavior match across two implementations or revisions? | `$rikb-compare` with both targets and the expected behavior |
+| What depends on the contract I intend to change? | `$rikb-impact` with the proposed change or diff |
+| Where does one request, event, or record actually go? | `$rikb-query trace-flow` with the starting point and destination |
+| How can another operator perform a specific task? | Use the `repository-make-runbook` extension for RIKB context and the existing runbook skill for the procedure. |
+
+Compare, impact, and query return read-only findings. Use `$rikb-plan` to turn findings into an implementation plan or `$rikb-update` to record a requested knowledge change.
 
 ## Short command and upgrades
 

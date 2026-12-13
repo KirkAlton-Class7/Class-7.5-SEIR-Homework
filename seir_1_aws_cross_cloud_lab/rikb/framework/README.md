@@ -9,7 +9,7 @@ See [Codex skills integration](rikb-codex-skills.md) for portable installation a
 
 The goal is no longer to generate isolated repository analysis reports. The goal is to construct, enrich, validate, and maintain each target repository's local `rikb/` directory as that repository's persistent digital twin.
 
-The [skill extension registry](skills/extensions.yaml) connects Terraform requests to approved project guidance or an explicit style discovery workflow. See [how to register a second skill](skills/README.md#register-a-skill-extension).
+The [skill extension registry](skills/extensions.yaml) routes Terraform style work and requests for operator runbooks to their respective packages. See [how to register an extension](skills/README.md#register-a-skill-extension).
 
 ## Naming Model
 
@@ -129,6 +129,9 @@ Core examples:
 - `/overview`
 - `/brainstorm`
 - `/plan`
+- `/compare`
+- `/impact`
+- `/query/trace-flow`
 - `/safe/refactor`
 
 The `/` interface is a user-facing entry point into the existing RIKB skill architecture. It does not replace natural-language interaction.

@@ -7,7 +7,7 @@ Use [Codex skills integration](rikb-codex-skills.md) for discovery and installat
 Slash examples in this document describe RIKB text interpretation when the runtime delivers them to the agent. They do not register or override native application commands. Respect host command handling. Discovery should distinguish runtime-available skills from files merely present on disk and unavailable backing resources.
 
 
-For a matching domain task, consult the core registry’s `extension_registry` pointer. Load only that extension’s route. The Terraform extension’s native invocation is `$terraform-style-discovery` when the runtime lists it. Its portable package can also be read from the pinned framework.
+For a matching domain task, consult the core registry’s `extension_registry` pointer. Load only that extension’s route. Terraform style discovery and operator runbook authoring each have a native skill and a portable package in the pinned framework. The selected extension’s workflow explains when to use each.
 
 ## Purpose
 
@@ -244,7 +244,7 @@ Golden RIKB core skills are registered in:
 skills/core-skills.yaml
 ```
 
-The initial core interface includes:
+The core interface includes:
 
 ```text
 /skills
@@ -258,6 +258,10 @@ The initial core interface includes:
 /overview
 /brainstorm
 /plan
+/query
+/query/trace-flow
+/compare
+/impact
 /safe
 /safe-refactor
 /safe/refactor
@@ -285,7 +289,7 @@ At minimum, display:
 
 It should not be static documentation only. It should reflect the current environment as accurately as the agent can determine.
 
-## Initial Core Skill Map
+## Core Skill Map
 
 | User-Facing Command | Canonical Skill | Aliases | Purpose |
 |---|---|---|---|
@@ -297,6 +301,9 @@ It should not be static documentation only. It should reflect the current enviro
 | `/overview` | `rikb-overview` | `/rikb-overview` | Produce repository intelligence overview from RIKB context. |
 | `/brainstorm` | `rikb-brainstorm` | `/rikb-brainstorm` | Explore improvement ideas using RIKB evidence and constraints. |
 | `/plan` | `rikb-plan` | `/rikb-plan` | Produce a safe, evidence-backed implementation or remediation plan. |
+| `/query` | `rikb-query` | `/rikb-query` | Answer a focused question. Use the `trace-flow` argument to follow one transaction through its actual handoffs. |
+| `/compare` | `rikb-compare` | `/rikb-compare` | Compare the same behavior across named targets with evidence from both sides. |
+| `/impact` | `rikb-impact` | `/rikb-impact` | Trace the downstream consequences of a proposed change and identify checks. |
 | `/safe` | `safe` modifier | `/maximum-safety` | Apply maximum-safety behavior to a compatible skill. |
 
 ## Relationship To Golden Prompts

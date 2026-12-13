@@ -4,3 +4,4 @@ items:
   - "entra-deploy-20261207T022425Z verified live Entra provisioning, public signing metadata and AWS organization prerequisites."
   - "aws-workload-20261207T030954Z verified AWS deployment, converged Terraform and Windows domain trust."
   - "teardown-20261207T033923Z verified empty AWS and Entra states."
+  - "framework-refresh-20261213T182615Z reconciled installed skills and verified the current lab identity workflow against revision 25242e08056f."
