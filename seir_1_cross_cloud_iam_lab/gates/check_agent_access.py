@@ -11,7 +11,10 @@ from xml.etree import ElementTree
 
 ARM = "management.azure.com"
 API = "?api-version=2025-01-13"
-FIXTURE = Path(__file__).resolve().parents[1] / "evidence/phase-2/probe.txt"
+EVIDENCE = Path(__file__).resolve().parents[1] / "evidence/phase-2"
+DOCUMENT = "/seir-evidence/probe.txt"
+INVENTORY = "/seir-inventory/inventory.json"
+FIXTURES = {DOCUMENT: EVIDENCE / "probe.txt", INVENTORY: EVIDENCE / "inventory.json"}
 
 
 def token(audience):
@@ -30,7 +33,7 @@ def token(audience):
 
 
 def verify_body(response, host, path):
-    """Accept only the intended document, machine, or explicit RBAC error."""
+    """Accept only the requested synthetic fixture or an explicit RBAC error."""
     if response.status == 403:
         body = response.read(65536)
         if host == ARM:
@@ -39,12 +42,8 @@ def verify_body(response, host, path):
                 return code
         elif ElementTree.fromstring(body).findtext("Code") == "AuthorizationPermissionMismatch":
             return "AuthorizationPermissionMismatch"
-    elif host == ARM:
-        resource = json.loads(response.read(1024 * 1024))
-        if resource["id"].lower() == path.split("?")[0].lower():
-            return "machine ID verified"
-    else:
-        fixture = FIXTURE.read_bytes()
+    elif response.status == 200 and host != ARM and path in FIXTURES:
+        fixture = FIXTURES[path].read_bytes()
         body = response.read(len(fixture) + 1)
         if fixture and hashlib.sha256(body).digest() == hashlib.sha256(fixture).digest():
             return "fixture SHA-256 verified"
@@ -94,14 +93,16 @@ def main():
                "/providers/Microsoft.HybridCompute/machines/seir-crosscloud-01")
     arm_token = token("https://management.azure.com/")
     storage_token = token("https://storage.azure.com/")
-    inventory = probe("Arc machine", ARM, machine + API, arm_token,
-                      200 if agent == "r2d2" and state == "granted" else 403)
+    # Neither workload can read live machine data, even when its own grant is active.
+    arc = probe("Arc machine", ARM, machine + API, arm_token, 403)
     commands = probe("Arc child run commands", ARM, machine + "/runCommands" + API,
                      arm_token, 403)
-    document = probe("Private blob", f"{account}.blob.core.windows.net",
-                     "/seir-evidence/probe.txt", storage_token,
+    storage = f"{account}.blob.core.windows.net"
+    document = probe("Private blob", storage, DOCUMENT, storage_token,
                      200 if agent == "c3po" and state == "granted" else 403)
-    if not (inventory and commands and document):
+    inventory = probe("Inventory blob", storage, INVENTORY, storage_token,
+                      200 if agent == "r2d2" and state == "granted" else 403)
+    if not (arc and commands and document and inventory):
         raise SystemExit("FAIL workload permissions differ from the expected matrix")
 
 
