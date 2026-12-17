@@ -1,0 +1,22 @@
+id: EVID-ARC-002
+execution_id: phase2-roadmap-20261217T041722Z
+previous_execution_id: framework-refresh-20261213T182615Z
+observed_at: "2026-12-17T04:17:22+00:00"
+source_revision: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
+scope: Local roadmap and Phase 1 evidence review. Cloud state was not queried.
+observations:
+  - The compatible final verifier recorded 50 passes and five manual checks. The operator documented manual outcomes for Gates 1–7.
+  - The earlier empty deployment inventory predates this lab run. The operator subsequently stopped the server and removed the temporary client.
+  - Gates 8–15 are proposed. Licensing and actual tenant enforcement require preflight.
+local_evidence:
+  availability: Local submission package, excluded from this documentation commit.
+  records:
+    - name: final_all_gates_report.json
+      sha256: a0525432ae917bbe54f563b8bc47917b984ae8b1528ca6e7d7157a948a97b261
+    - name: gate7-verification.md
+      sha256: e2a98302ae2fa12fbbade874af1011b7154ae51cc69ceee90aec82008265a9b5
+    - name: gate7-15-denial.json
+      sha256: c97535b77743ed5aa38395da9e05454919bb8223915d0b6554e54569eecb7bea
+source_review:
+  - repo_relative_path: PHASE-2-ROADMAP.md
+    sha256: f790c7564e21dbaa52b0c031e9797d9c412ffbf0a11fd8812430bdc6e9a8550b

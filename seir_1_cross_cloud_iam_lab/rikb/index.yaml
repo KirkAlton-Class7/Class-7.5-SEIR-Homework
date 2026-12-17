@@ -922,3 +922,73 @@ artifacts:
       tags: [repository-knowledge]
       estimated_retrieval_cost: low
       default_retrieval: false
+  - path: evidence/phase2-roadmap-20261217T041722Z.yaml
+    artifact_type: evidence
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: current, authority: derived}
+    retrieval:
+      tags: [arc, phase-2, identity]
+      default_retrieval: false
+  - path: remediation/roadmap.yaml
+    artifact_type: remediation
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: current, authority: derived}
+    retrieval:
+      tags: [arc, phase-2, identity]
+      default_retrieval: true
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/backlog.yaml
+    artifact_type: snapshot
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/engineering-dashboard.md
+    artifact_type: snapshot
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/health.yaml
+    artifact_type: snapshot
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/index.yaml
+    artifact_type: snapshot
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/manifest.yaml
+    artifact_type: snapshot
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/next-actions.yaml
+    artifact_type: snapshot
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/unknowns.yaml
+    artifact_type: snapshot
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/validation.yaml
+    artifact_type: snapshot
+    execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false

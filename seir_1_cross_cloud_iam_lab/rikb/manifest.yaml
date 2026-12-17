@@ -3,13 +3,13 @@ repository:
   id: REPO-001
   name: seir_1_cross_cloud_iam_lab
   repo_root_anchor: ${runtime:repo_root}
-  commit: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
+  commit: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
 analysis:
-  execution_id: framework-refresh-20261213T182615Z
+  execution_id: phase2-roadmap-20261217T041722Z
   execution_mode: refresh
-  analysis_date: "2026-12-13T18:26:15+00:00"
+  analysis_date: "2026-12-17T04:17:22+00:00"
   source_repository: Class-7.5-SEIR-Homework
-  source_revision: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
+  source_revision: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
   scope: seir_1_cross_cloud_iam_lab
 generated_artifacts:
   - path: README.md
@@ -142,6 +142,16 @@ generated_artifacts:
   - path: snapshots/2026_12_13/framework-refresh-20261213T182615Z/index.yaml
   - path: snapshots/2026_12_13/framework-refresh-20261213T182615Z/manifest.yaml
   - path: snapshots/2026_12_13/framework-refresh-20261213T182615Z/validation.yaml
+  - path: evidence/phase2-roadmap-20261217T041722Z.yaml
+  - path: remediation/roadmap.yaml
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/backlog.yaml
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/engineering-dashboard.md
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/health.yaml
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/index.yaml
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/manifest.yaml
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/next-actions.yaml
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/unknowns.yaml
+  - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/validation.yaml
 analysis_history:
   - execution_id: bootstrap-20261207T000336Z
     summary: Initial homework discovery.
@@ -155,3 +165,7 @@ analysis_history:
     previous_execution_id: arc-inventory-20261207T033324Z
     commit: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
     summary: Verified the Arc gate identity handoff against source and reconciled the RIKB upgrade.
+  - execution_id: phase2-roadmap-20261217T041722Z
+    previous_execution_id: framework-refresh-20261213T182615Z
+    commit: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
+    summary: Reconciled completed Phase 1 evidence and proposed Gates 8–15.

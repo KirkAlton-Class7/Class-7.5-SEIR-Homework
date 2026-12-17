@@ -1,2 +1,2 @@
 items:
-  - Fill the inputs and review the first Terraform plan.
+  - ARC-08 — Confirm tenant licensing and MFA support before provisioning new identities.

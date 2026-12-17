@@ -49,3 +49,4 @@ files:
   - .agents/skills/rikb-skills/README.md
   - .agents/skills/rikb-update/README.md
   - terraform/README.md
+  - PHASE-2-ROADMAP.md

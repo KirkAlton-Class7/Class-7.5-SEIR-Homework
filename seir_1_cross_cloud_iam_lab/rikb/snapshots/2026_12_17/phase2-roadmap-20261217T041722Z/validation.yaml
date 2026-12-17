@@ -1,0 +1,26 @@
+schema: rikb-validation.v1
+execution: local_and_scoped_cloud_inventory
+terraform_validate: passed
+terraform_mock_plans_passed: 2
+rikb_health: passed_with_lint_warnings
+rikb_path_portability: passed
+rikb_retrieval_policy: passed
+live_gate_evidence: pending
+latest_execution: framework-refresh-20261213T182615Z
+terraform_init: isolated_backend_disabled
+terraform_fmt: passed
+lab_source_commit: 8701397e2475b5468e8a8ea4b6f38f5c5c546219
+arc_inventory: no_matching_resources
+arc_teardown: unnecessary_in_checked_scope
+latest_lab_execution: arc-inventory-20261207T033324Z
+lab_validation_scope: The Terraform and cloud fields above record earlier lab activity.
+  This refresh checked repository source and the installed RIKB.
+knowledge_refresh:
+  execution_id: framework-refresh-20261213T182615Z
+  source_revision: 25242e08056f7ae6e94d20c04aeeb2bf8c58e902
+  rikb_health: passed_with_lint_warnings
+  path_portability: passed
+  retrieval_policy: passed
+  verified_managed_hashes: 106
+  verified_core_adapter_pairs: 11
+  verified_extension_routes: 2

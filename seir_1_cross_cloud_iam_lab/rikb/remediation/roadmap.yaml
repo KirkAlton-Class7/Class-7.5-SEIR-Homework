@@ -1,0 +1,51 @@
+id: ROADMAP-ARC-002
+execution_id: phase2-roadmap-20261217T041722Z
+status: proposed
+source: PHASE-2-ROADMAP.md
+provenance: User-supplied HW and BAM 1–3 requirements and the December 16 roadmap discussion.
+confidence: High for the assignment scope. Tenant licensing, authentication compatibility and federation remain unverified.
+baseline: EVID-ARC-002
+deployment_boundaries:
+  - terraform
+  - terraform-entra
+  - terraform-agents
+milestones:
+  - id: ARC-08
+    assignment: [HW]
+    objective: Verify tenant licensing, domain, client MFA support and resource ownership.
+    acceptance: Record an enforceable policy path and rollback before deployment.
+  - id: ARC-09
+    requires: [ARC-08]
+    assignment: [HW, BAM-1]
+    objective: Provision a new member distinct from Chewbacca and an isolated SSO group in Terraform.
+    acceptance: Verify member, group, initial credential change, absent grants and clean second plan.
+  - id: ARC-10
+    requires: [ARC-09]
+    assignment: [HW]
+    objective: Enforce MFA for the pilot user including the intended remote sign-in.
+    acceptance: Capture policy evaluation, satisfied MFA and rejection without it.
+  - id: ARC-11
+    requires: [ARC-10]
+    assignment: [HW]
+    objective: Grant machine-scoped standard login through the new group.
+    acceptance: Prove SSO to GCP Windows, standard privileges, revocation and restoration with fresh sessions.
+  - id: ARC-12
+    requires: [ARC-08]
+    assignment: [BAM-2]
+    objective: Review an AI-assisted permission matrix for inventory and document readers.
+    acceptance: Specify trusted subjects, scopes, actions and negative tests per workload.
+  - id: ARC-13
+    requires: [ARC-12]
+    assignment: [BAM-2]
+    objective: Pilot federated identities using Terraform and synthetic fixtures.
+    acceptance: Record successful authorized reads and denied cross-workload reads.
+  - id: ARC-14
+    requires: [ARC-13]
+    assignment: [BAM-3]
+    objective: Generalize keyed identity, federation and scoped RBAC resources.
+    acceptance: Test role allowlists, independent revocation, restoration and idempotence.
+  - id: ARC-15
+    requires: [ARC-11, ARC-14]
+    assignment: [HW, BAM-1, BAM-2, BAM-3]
+    objective: Verify both paths and clean up temporary access and compute.
+    acceptance: Archive redacted reports and interactive evidence with separate planned and observed states.
