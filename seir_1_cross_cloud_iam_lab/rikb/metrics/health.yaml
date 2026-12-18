@@ -1,2 +1,10 @@
 items:
-  - Phase 1 evidence reviewed. Phase 2 preflight pending.
+  - Phase 1 evidence reviewed. Gates 9–10 and 12–14 passed.
+  - Gate 11 Windows sign-in and Gate 15 closure remain pending.
+  - The last staged checks found no agent grants or federated credentials.
+workload_checks:
+  revised_runs: 6
+  verified_reads: 9
+  expected_denials: 39
+  passed: 48
+  excluded_failed_pilots: 1

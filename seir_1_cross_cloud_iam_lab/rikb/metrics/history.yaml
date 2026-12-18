@@ -4,3 +4,6 @@ items:
   - "arc-inventory-20261207T033324Z recorded a scoped cloud inventory and concluded that no Arc teardown was required."
   - "framework-refresh-20261213T182615Z reconciled installed skills and verified the current lab identity workflow against revision 25242e08056f."
   - "phase2-roadmap-20261217T041722Z reconciled Phase 1 evidence and registered ROADMAP-ARC-002."
+  - >-
+    phase2-bam-20261218T024034Z recorded the My Apps and workload results,
+    retained the failed pilot and identified Windows proof and cleanup as pending.

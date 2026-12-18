@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-17T20:19:33.426011+00:00",
+  "login": "bootstrap",
+  "checks": {
+    "group": true,
+    "pilot provisioned": true,
+    "expected pilot policy present or absent": true,
+    "han_solo active Entra P2 service plan": true,
+    "han_solo member account": true,
+    "han_solo membership": true,
+    "han_solo effective roles": true,
+    "group grant": true
+  },
+  "agents": null,
+  "manual": [
+    "MFA challenge and rejection",
+    "Fresh RDP sessions",
+    "Federated workflow read matrix and revocation"
+  ]
+}

@@ -925,17 +925,27 @@ artifacts:
   - path: evidence/phase2-roadmap-20261217T041722Z.yaml
     artifact_type: evidence
     execution_id: phase2-roadmap-20261217T041722Z
-    lifecycle: {state: current, authority: derived}
+    lifecycle: {state: historical, authority: derived}
     retrieval:
       tags: [arc, phase-2, identity]
       default_retrieval: false
   - path: remediation/roadmap.yaml
     artifact_type: remediation
-    execution_id: phase2-roadmap-20261217T041722Z
+    execution_id: phase2-bam-20261218T024034Z
     lifecycle: {state: current, authority: derived}
     retrieval:
       tags: [arc, phase-2, identity]
       default_retrieval: true
+    depends_on:
+      - evidence/phase2-bam-20261218T024034Z.yaml
+  - path: evidence/phase2-bam-20261218T024034Z.yaml
+    artifact_type: evidence
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: current, authority: derived}
+    retrieval:
+      tags: [arc, phase-2, mfa, oidc, bam]
+      estimated_retrieval_cost: low
+      default_retrieval: false
   - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/backlog.yaml
     artifact_type: snapshot
     execution_id: phase2-roadmap-20261217T041722Z
@@ -988,6 +998,132 @@ artifacts:
   - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/validation.yaml
     artifact_type: snapshot
     execution_id: phase2-roadmap-20261217T041722Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/backlog.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/directories.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/engineering-dashboard.md
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/evidence.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/executive-summary.md
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/files.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/findings.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/health.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/history.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/index.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/manifest.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/next-actions.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/observations.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/repository-intelligence.md
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/risks.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/roadmap.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/unknowns.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
+    lifecycle: {state: historical, authority: derived}
+    retrieval:
+      tags: [history]
+      default_retrieval: false
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/validation.yaml
+    artifact_type: snapshot
+    execution_id: phase2-bam-20261218T024034Z
     lifecycle: {state: historical, authority: derived}
     retrieval:
       tags: [history]

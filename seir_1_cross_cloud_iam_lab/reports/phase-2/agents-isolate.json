@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-17T23:19:49.519711+00:00",
+  "login": null,
+  "checks": {
+    "both identities": true,
+    "expected storage target": true,
+    "distinct workload identities": true,
+    "r2d2 managed identity": true,
+    "r2d2 revocation expected": true,
+    "r2d2 no cross-workload roles": true,
+    "inventory role definition": true,
+    "r2d2 subscription roles including groups": true,
+    "r2d2 scoped roles including inheritance": true,
+    "r2d2 federation configured": true,
+    "c3po managed identity": true,
+    "c3po revocation expected": true,
+    "c3po no cross-workload roles": true,
+    "c3po subscription roles including groups": true,
+    "c3po scoped roles including inheritance": true,
+    "c3po federation configured": true
+  },
+  "agents": "federated",
+  "manual": [
+    "MFA challenge and rejection",
+    "Fresh RDP sessions",
+    "Federated workflow read matrix and revocation"
+  ]
+}

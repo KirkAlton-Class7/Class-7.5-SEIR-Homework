@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-17T20:39:19.580856+00:00",
+  "login": "report-only",
+  "checks": {
+    "group": true,
+    "pilot provisioned": true,
+    "exact group membership": true,
+    "expected pilot policy present or absent": true,
+    "MFA report only": true,
+    "han_solo active Entra P2 service plan": true,
+    "han_solo member account": true,
+    "han_solo membership": true,
+    "han_solo effective roles": true,
+    "group grant": true
+  },
+  "agents": null,
+  "manual": [
+    "MFA challenge and rejection",
+    "Fresh RDP sessions",
+    "Federated workflow read matrix and revocation"
+  ]
+}

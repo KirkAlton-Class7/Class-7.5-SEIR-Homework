@@ -1,0 +1,5 @@
+items:
+  - GCP Compute Engine, Azure Arc, Entra and Azure RBAC.
+  - "arc-inventory-20261207T033324Z found no matching Arc deployment in the scoped live inventory."
+  - "Gate 4 can reuse the operator managed by the AWS Entra Terraform root for a joint run. A standalone Arc run uses a separate dedicated member."
+  - "EVID-ARC-002 records the later completed Gates 1–7 run and proposed Phase 2 scope."

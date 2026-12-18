@@ -1,3 +1,5 @@
 items:
-  - Phase 2 licensing, MFA enforcement on the Windows client and approved federation subjects.
+  - Gate 11 Windows MFA, standard login, revocation and restoration for Han.
+  - Fresh emergency administrator sign-in after policy enforcement.
+  - Gate 15 final verification, teardown and Phase 1 regression checks.
   - Deployments under different resource names or outside the inspected project, subscriptions and tenant.

@@ -1,0 +1,9 @@
+tenant_id = "00000000-0000-0000-0000-000000000001"
+subscription_id = "00000000-0000-0000-0000-000000000002"
+# Protect both GitHub environments before adding agents.
+enable_federation = false
+trusted_repository = "KirkAlton-Class7/Class-7.5-SEIR-Homework"
+agents = {
+  r2d2 = { purpose = "arc_inventory", grant = false }
+  c3po = { purpose = "document_reader", grant = false }
+}

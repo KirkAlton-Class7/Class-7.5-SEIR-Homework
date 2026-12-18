@@ -1,0 +1,13 @@
+schema: rikb-validation.v1
+execution: scoped_roadmap_refresh
+latest_execution: phase2-roadmap-20261217T041722Z
+source_revision: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
+live_gate_evidence: historical_manual_and_automated_results_reviewed
+historical_verifier: {automated_passes: 50, manual_checks: 5, compatibility_copy: true}
+phase_2: proposed
+cloud_validation: not_run
+terraform_validation: not_run_documentation_only
+prior_validation: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/validation.yaml
+rikb_health: passed_with_lint_warnings
+rikb_path_portability: passed
+rikb_retrieval_policy: passed

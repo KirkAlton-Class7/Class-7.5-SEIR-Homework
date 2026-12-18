@@ -1,0 +1,35 @@
+PASS group
+PASS pilot provisioned
+PASS exact group membership
+PASS expected pilot policy present or absent
+PASS MFA enforced
+PASS han_solo active Entra P2 service plan
+PASS han_solo member account
+PASS han_solo membership
+PASS han_solo effective roles
+PASS group grant
+PASS both identities
+PASS legacy inventory role removed
+PASS storage blocks anonymous blobs
+PASS storage disables shared keys
+PASS storage defaults to Entra authentication
+PASS storage requires HTTPS
+PASS distinct workload identities
+PASS r2d2 expected container
+PASS r2d2 private container
+PASS r2d2 managed identity
+PASS r2d2 grant expected
+PASS r2d2 no cross-workload roles
+PASS r2d2 no Arc roles
+PASS r2d2 subscription roles including groups
+PASS r2d2 scoped roles including inheritance
+PASS r2d2 federation configured
+PASS c3po expected container
+PASS c3po private container
+PASS c3po managed identity
+PASS c3po grant expected
+PASS c3po no cross-workload roles
+PASS c3po no Arc roles
+PASS c3po subscription roles including groups
+PASS c3po scoped roles including inheritance
+PASS c3po federation configured

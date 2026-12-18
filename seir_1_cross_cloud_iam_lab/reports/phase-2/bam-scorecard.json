@@ -1,0 +1,72 @@
+{
+  "commit": "f4df21b7f2fa79d3dc12689287f4b3aa5e9fbd80",
+  "runs": [
+    {
+      "stage": "snapshot-pilot",
+      "test": "Inventory pilot",
+      "run": "https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/actions/runs/50183797926",
+      "successful_reads": 1,
+      "arc_denials": 4,
+      "blob_denials": 3,
+      "c3po": "All denied",
+      "r2d2": "Inventory only"
+    },
+    {
+      "stage": "snapshot-both",
+      "test": "Both readers",
+      "run": "https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/actions/runs/50185627477",
+      "successful_reads": 2,
+      "arc_denials": 4,
+      "blob_denials": 2,
+      "c3po": "Document only",
+      "r2d2": "Inventory only"
+    },
+    {
+      "stage": "revoke-inventory",
+      "test": "Revoke R2-D2",
+      "run": "https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/actions/runs/50186351894",
+      "successful_reads": 1,
+      "arc_denials": 4,
+      "blob_denials": 3,
+      "c3po": "Document only",
+      "r2d2": "All denied"
+    },
+    {
+      "stage": "restore-inventory",
+      "test": "Restore R2-D2",
+      "run": "https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/actions/runs/50193379315",
+      "successful_reads": 2,
+      "arc_denials": 4,
+      "blob_denials": 2,
+      "c3po": "Document only",
+      "r2d2": "Inventory only"
+    },
+    {
+      "stage": "revoke-documents",
+      "test": "Revoke C-3PO",
+      "run": "https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/actions/runs/50200915236",
+      "successful_reads": 1,
+      "arc_denials": 4,
+      "blob_denials": 3,
+      "r2d2": "Inventory only",
+      "c3po": "All denied"
+    },
+    {
+      "stage": "restore-documents",
+      "test": "Restore C-3PO",
+      "run": "https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/actions/runs/50201600547",
+      "successful_reads": 2,
+      "arc_denials": 4,
+      "blob_denials": 2,
+      "c3po": "Document only",
+      "r2d2": "Inventory only"
+    }
+  ],
+  "totals": {
+    "successful_reads": 9,
+    "arc_denials": 24,
+    "blob_denials": 15
+  },
+  "passed": 48,
+  "retired_pilot": "workflow-pilot-failed.json"
+}

@@ -3,13 +3,13 @@ repository:
   id: REPO-001
   name: seir_1_cross_cloud_iam_lab
   repo_root_anchor: ${runtime:repo_root}
-  commit: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
+  commit: f4df21b7f2fa79d3dc12689287f4b3aa5e9fbd80
 analysis:
-  execution_id: phase2-roadmap-20261217T041722Z
+  execution_id: phase2-bam-20261218T024034Z
   execution_mode: refresh
-  analysis_date: "2026-12-17T04:17:22+00:00"
+  analysis_date: "2026-12-18T02:40:34+00:00"
   source_repository: Class-7.5-SEIR-Homework
-  source_revision: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
+  source_revision: f4df21b7f2fa79d3dc12689287f4b3aa5e9fbd80
   scope: seir_1_cross_cloud_iam_lab
 generated_artifacts:
   - path: README.md
@@ -152,6 +152,25 @@ generated_artifacts:
   - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/next-actions.yaml
   - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/unknowns.yaml
   - path: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/validation.yaml
+  - path: evidence/phase2-bam-20261218T024034Z.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/backlog.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/directories.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/engineering-dashboard.md
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/evidence.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/executive-summary.md
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/files.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/findings.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/health.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/history.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/index.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/manifest.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/next-actions.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/observations.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/repository-intelligence.md
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/risks.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/roadmap.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/unknowns.yaml
+  - path: snapshots/2026_12_18/phase2-bam-20261218T024034Z/validation.yaml
 analysis_history:
   - execution_id: bootstrap-20261207T000336Z
     summary: Initial homework discovery.
@@ -169,3 +188,9 @@ analysis_history:
     previous_execution_id: framework-refresh-20261213T182615Z
     commit: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
     summary: Reconciled completed Phase 1 evidence and proposed Gates 8–15.
+  - execution_id: phase2-bam-20261218T024034Z
+    previous_execution_id: phase2-roadmap-20261217T041722Z
+    commit: f4df21b7f2fa79d3dc12689287f4b3aa5e9fbd80
+    summary: >-
+      Reconciled Han's My Apps MFA, the failed direct Arc pilot, six revised
+      workload runs and trust removal. Gates 11 and 15 remain open.

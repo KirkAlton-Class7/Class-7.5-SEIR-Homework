@@ -1,2 +1,3 @@
 items:
   - See terraform/01-backend.tf and gates/.
+  - FIND-ARC-001 uses EVID-ARC-003 in evidence/phase2-bam-20261218T024034Z.yaml.

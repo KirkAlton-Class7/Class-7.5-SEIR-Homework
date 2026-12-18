@@ -20,3 +20,32 @@ run "reject_public_rdp" {
   }
   expect_failures = [var.workstation_cidr]
 }
+
+run "client_disabled_by_default" {
+  command = plan
+
+  assert {
+    condition     = length(google_compute_instance.client) == 0 && length(google_compute_firewall.workstation_to_client) == 0 && length(google_compute_firewall.client_to_server) == 0 && output.windows_client == null
+    error_message = "The client and its RDP rules must be opt-in."
+  }
+}
+
+run "client_rdp_scope" {
+  command = plan
+
+  variables {
+    enable_windows_rdp_test_client = true
+  }
+
+  assert {
+    condition = (
+      google_compute_instance.client[0].machine_type == google_compute_instance.windows.machine_type &&
+      google_compute_instance.client[0].boot_disk[0].auto_delete &&
+      one(google_compute_firewall.workstation_to_client[0].source_ranges) == var.workstation_cidr &&
+      one(google_compute_firewall.workstation_to_client[0].target_tags) == one(google_compute_instance.client[0].tags) &&
+      one(google_compute_firewall.client_to_server[0].target_tags) == one(google_compute_instance.windows.tags) &&
+      local.client_tag != local.rdp_tag
+    )
+    error_message = "Match server sizing and keep the workstation and internal RDP targets distinct."
+  }
+}

@@ -1,2 +1,7 @@
 items:
-  - ARC-08 — Confirm tenant licensing and MFA support before provisioning new identities.
+  - ARC-11 — Recheck the workstation /32 and review the temporary client plan.
+  - Start with a fresh denied login. Test grant, removal, restore and revoke.
+  - Capture the Windows MFA claim and standard-user evidence on the GCP host.
+  - ARC-15 — Verify revoked login with staged agents before removing fixtures.
+  - Clean up test resources and confirm Phase 1 access and power state.
+  - Review P2 coverage and pilot policy before January 17, 2027.

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-17T20:18:34.141216+00:00",
+  "login": null,
+  "checks": {
+    "both identities": true,
+    "c3po direct assignments": true,
+    "c3po scoped roles": true,
+    "c3po no trust or grants": true,
+    "r2d2 direct assignments": true,
+    "inventory role definition": true,
+    "r2d2 scoped roles": true,
+    "r2d2 no trust or grants": true
+  },
+  "agents": "staged",
+  "manual": [
+    "MFA challenge and rejection",
+    "Fresh RDP sessions",
+    "Federated workflow read matrix and revocation"
+  ]
+}

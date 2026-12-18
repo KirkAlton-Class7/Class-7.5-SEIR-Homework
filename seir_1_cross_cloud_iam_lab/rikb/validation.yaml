@@ -1,13 +1,30 @@
 schema: rikb-validation.v1
-execution: scoped_roadmap_refresh
-latest_execution: phase2-roadmap-20261217T041722Z
-source_revision: 61210f39f643ed175ea5b0ccff17068d1af8f9e5
-live_gate_evidence: historical_manual_and_automated_results_reviewed
-historical_verifier: {automated_passes: 50, manual_checks: 5, compatibility_copy: true}
-phase_2: proposed
-cloud_validation: not_run
-terraform_validation: not_run_documentation_only
-prior_validation: snapshots/2026_12_17/phase2-roadmap-20261217T041722Z/validation.yaml
-rikb_health: passed_with_lint_warnings
+execution: scoped_phase_2_refresh
+latest_execution: phase2-bam-20261218T024034Z
+source_revision: f4df21b7f2fa79d3dc12689287f4b3aa5e9fbd80
+evidence: EVID-ARC-003
+prior_validation: >-
+  snapshots/2026_12_18/phase2-bam-20261218T024034Z/validation.yaml
+cloud_validation: saved_results_reviewed_no_live_changes
+phase_2:
+  mfa: my_apps_verified
+  pending: [ARC-11, ARC-15]
+  saved_workflow_checks: 48
+  saved_combined_checks: 35
+  saved_final_staged_checks: 25
+  failed_direct_pilot_included_in_passes: false
+local_checks:
+  terraform_fmt: passed
+  terraform_validate: passed
+  mock_plans_passed: {terraform: 4, terraform-entra: 6, terraform-agents: 18}
+  python_tests_passed: 18
+  verified_source_hashes: 25
+  verified_prior_artifacts: 18
+  registered_paths: 159
+  current_markdown_targets: passed
+rikb_health: passed_with_warnings
 rikb_path_portability: passed
 rikb_retrieval_policy: passed
+warnings:
+  - YAML formatting issues remain, including in historical records.
+  - The working copy has 11 unindexed framework and tooling files.

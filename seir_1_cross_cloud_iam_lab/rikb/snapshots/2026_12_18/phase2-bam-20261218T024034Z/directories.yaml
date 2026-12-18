@@ -1,0 +1,5 @@
+directories:
+  - terraform
+  - gates
+  - .agents/skills
+  - rikb

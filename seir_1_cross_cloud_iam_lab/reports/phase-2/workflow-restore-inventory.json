@@ -1,0 +1,28 @@
+{
+  "url": "https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/actions/runs/50193379315",
+  "sha": "f4df21b7f2fa79d3dc12689287f4b3aa5e9fbd80",
+  "created": "2026-12-18T00:33:20Z",
+  "conclusion": "success",
+  "jobs": {
+    "c3po": {
+      "expected": "granted",
+      "conclusion": "success",
+      "checks": [
+        "PASS Arc machine expected 403, received 403 (AuthorizationFailed)",
+        "PASS Arc child run commands expected 403, received 403 (AuthorizationFailed)",
+        "PASS Private blob expected 200, received 200 (fixture SHA-256 verified)",
+        "PASS Inventory blob expected 403, received 403 (AuthorizationPermissionMismatch)"
+      ]
+    },
+    "r2d2": {
+      "expected": "granted",
+      "conclusion": "success",
+      "checks": [
+        "PASS Arc machine expected 403, received 403 (AuthorizationFailed)",
+        "PASS Arc child run commands expected 403, received 403 (AuthorizationFailed)",
+        "PASS Private blob expected 403, received 403 (AuthorizationPermissionMismatch)",
+        "PASS Inventory blob expected 200, received 200 (fixture SHA-256 verified)"
+      ]
+    }
+  }
+}

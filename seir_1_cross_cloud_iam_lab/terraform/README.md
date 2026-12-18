@@ -42,7 +42,7 @@ terraform output -raw rdp_address
 terraform output -raw arc_resource_group
 ```
 
-Use the IP for the initial local administrator session. For later Entra web-account sign-in, resolve the registered device hostname to this IP on the Windows client. Keep local credentials and saved plan files out of submissions. [Gate 1](../gates/gate1.md) · [Gate 5 client setup](../gates/gate5.md)
+Use the IP for the initial local administrator session. For Gate 5, set `enable_windows_rdp_test_client = true` in `terraform.tfvars` and run a fresh plan and apply. Use `terraform output windows_client` to find the client RDP address and the server’s private hosts entry. Sign in to the client with its own local Windows credentials, add the entry to `C:\Windows\System32\drivers\etc\hosts`, then use `mstsc.exe` with web-account sign-in and the server hostname. To remove the temporary VM, its boot disk and both client rules, set the flag to false and review a fresh plan before applying. Keep local credentials and saved plan files out of submissions. [Gate 1](../gates/gate1.md) · [Gate 5 client setup](../gates/gate5.md)
 
 ## Check the root locally
 

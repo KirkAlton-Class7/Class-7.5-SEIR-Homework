@@ -1,2 +1,8 @@
 items:
   - Dedicated Terraform backend prefix configured.
+  - id: FIND-ARC-001
+    status: mitigated
+    evidence: EVID-ARC-003
+    summary: >-
+      The first R2-D2 role allowed listing Arc child run commands. The revised
+      design removed direct Arc access and denied all 24 tested Arc requests.

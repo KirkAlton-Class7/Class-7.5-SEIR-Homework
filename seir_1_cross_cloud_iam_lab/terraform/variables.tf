@@ -27,6 +27,12 @@ variable "subnetwork" {
   description = "Existing subnet in the selected network and zone's region."
 }
 
+variable "enable_windows_rdp_test_client" {
+  type        = bool
+  default     = false
+  description = "Provision a temporary Windows client for Entra-authenticated RDP testing against the GCP Windows server."
+}
+
 variable "workstation_cidr" {
   type        = string
   description = "Public IPv4 address of the RDP client in /32 notation."

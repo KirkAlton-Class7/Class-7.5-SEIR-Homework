@@ -1,10 +1,12 @@
 # Phase 2 · Cross-cloud SSO and AI workload permissions
 
-**Proposed implementation · Gates 8–15 · December 16, 2026**
+**Gates 8–15 · Updated December 18, 2026 UTC**
+
+The [Gate 8 record](reports/phase-2/preflight.md) includes the P2 trial and deployment status. [Gates 9 and 10 passed](evidence/phase-2/README.md). Han Solo changed the initial password, registered TOTP and demonstrated both an interrupted challenge and successful MFA for My Apps. MFA remains enabled and the server remains stopped. The workload design now uses separate private containers after an unexpected Arc authorization result. See the [workload evidence](evidence/phase-2/README.md).
 
 Use the existing Azure Arc connection to sign a new Microsoft Entra user into the GCP Windows server. Then give two proposed AI workloads narrowly scoped read access and prove that each is denied outside its assigned task. Terraform owns repeatable configuration. People complete password changes, MFA enrollment and interactive sign-ins.
 
-**Start with Gate 8.** Keep the server stopped during discovery and development. The first decision is whether the tenant and Windows client can enforce MFA for the actual RDP sign-in. Allow an estimated 7–12 hours of hands-on work, subject to licensing and client compatibility.
+**[BAM 2 and BAM 3 passed](reports/phase-2/bam-scorecard.md).** Gates 12–14 are complete. The temporary grants and GitHub trust are removed. Resume at [Gate 11](gates/gate11.md) with a denial test while Han has no VM login grant. Verify MFA on the actual Windows sign-in separately from My Apps. The original Phase 2 estimate was 7–12 hours of hands-on work, subject to licensing and client compatibility.
 
 ## Starting point
 
@@ -23,20 +25,20 @@ The December lab run demonstrated direct and group-based login, followed by deni
 
 Use the supported Windows web-account flow with the actual hostname. Capture `hostname`, `whoami /user`, `whoami /groups` and `net session`. Sign out fully between authorization tests. If a login prompt repeats, correlate AAD 1250 and Security 4625 with the attempt time and effective roles. Preserve the distinction between an authentication failure and a denied login.
 
-Conditional Access licensing and initiating-device strong authentication are open dependencies. If the tenant lacks coverage, document the gap and evaluate a licensed pilot. Avoid tenant-wide policy changes, weakening existing protections or excluding the tested sign-in from MFA to obtain a passing result.
+Han has a P2 trial license. Recheck coverage before testing and verify strong authentication on the initiating device. Keep existing tenant protections in place and the tested sign-in within MFA scope.
 
 [Entra licensing](https://learn.microsoft.com/entra/fundamentals/licensing) · [Arc sign-in prerequisites](https://learn.microsoft.com/entra/identity/devices/howto-arc-sign-in-windows)
 
 ## BAM 2 and BAM 3 · Workload access
 
-| Proposed principal | Permitted operation | Scope | Negative test |
+| Managed identity | Permitted operation | Scope | Negative test |
 |---|---|---|---|
-| R2-D2 · `r2d2` | Read Arc inventory with Reader | One Arc machine | Read a private test blob |
-| C-3PO · `c3po` | Read approved sample documents with Storage Blob Data Reader | One private test container | Read Arc inventory or a sibling private container |
+| R2-D2 · `r2d2` | Read a synthetic inventory snapshot with Storage Blob Data Reader | Private `seir-inventory` container | Deny the document, Arc machine and child run commands |
+| C-3PO · `c3po` | Read a synthetic document with Storage Blob Data Reader | Private `seir-evidence` container | Deny inventory, Arc machine and child run commands |
 
-- [ ] **12 · Design (BAM 2).** Use AI to draft the permission matrix. Review each action against the workload purpose. Choose an approved OIDC runtime, such as GitHub Actions, and record exact issuer, audience and distinct subject per identity. Check inherited privileges. Use synthetic documents.
-- [ ] **13 · Prove access (BAM 2).** Pilot R2-D2 first using the Gate 14 Terraform pattern. Exchange a workload token, read the allowed resource, and record denial on the other workload’s resource. Repeat for C-3PO. Verify no RDP, command execution, secret reads, writes or role administration. Verify denied writes with permission inspection or disposable fixtures.
-- [ ] **14 · Make repeatable (BAM 3).** Generalize the pilot into keyed managed identities, federation credentials and resource-scoped assignments. Map approved purposes to fixed roles and scopes. Reject unknown purposes, broad trust and duplicate subjects. Remove a grant, obtain a fresh token, prove denial, restore the grant and rerun. Require a clean second plan.
+- [x] **12 · Design (BAM 2).** The [revised matrix](gates/gate12.md) retires the direct Arc grant after an [unexpected successful list response](reports/phase-2/workflow-pilot-failed.json). The [preflight](reports/phase-2/preflight.md) records both protected GitHub environments, and the [two-container baseline](reports/phase-2/agents-containers.json) verifies private storage, no trust, no grants and removal of the original role.
+- [x] **13 · Prove access (BAM 2).** The [inventory pilot](reports/phase-2/workflow-snapshot-pilot.json) and [two-reader run](reports/phase-2/workflow-snapshot-both.json) each passed eight live checks. Both identities read only their own synthetic file when granted. Azure denied both cross-container reads and all Arc requests. The [configuration checks](reports/phase-2/agents-snapshot-both.json) verified the scoped assignments and absence of additional roles.
+- [x] **14 · Make repeatable (BAM 3).** Each identity lost and regained only its own read access. Both [inventory restoration](reports/phase-2/workflow-restore-inventory.json) and [document restoration](reports/phase-2/workflow-restore-documents.json) matched the original two-reader results. The [scorecard](reports/phase-2/bam-scorecard.md) records 48 passing live checks, clean repeat plans and removal of temporary privileges.
 - [ ] **15 · Verify and close.** Run formatting, validation and mock plans per root. Use a Phase 2 checker with explicit Graph fields and correctly scoped RBAC queries. Save a scoreboard, JSON, access matrix and redacted manual evidence. Mark untested checks pending. Remove test grants and federation, remove disposable fixtures and the RDP client, and return the main server to its approved power state.
 
 BAM 2 delivers the reviewed authorization decisions and observed outcomes. BAM 3 delivers the Terraform and repeatability tests for those decisions. A model endpoint and paid inference are unnecessary for these permission tests. Any future inference capability needs a separate resource scope and cost review.
@@ -50,8 +52,8 @@ Use Kirk’s Armageddon style. Preserve existing addresses, provider choices, ba
 | Root | GCS prefix | Service files |
 |---|---|---|
 | Existing `terraform/` | `class-7-5/seir_1_cross_cloud_iam_lab` | Server, firewall, optional RDP client and Arc resource group |
-| Proposed `terraform-entra/` | `class-7-5/seir_1_cross_cloud_iam_lab_entra` | `10-users.tf`, `20-groups.tf`, `30-memberships.tf`, `40-mfa.tf`, `50-rbac.tf` |
-| Proposed `terraform-agents/` | `class-7-5/seir_1_cross_cloud_iam_lab_agents` | `10-managed-identities.tf`, `20-federation.tf`, `30-rbac.tf`, `40-evidence-storage.tf` if needed |
+| `terraform-entra/` | `class-7-5/seir_1_cross_cloud_iam_lab_entra` | `10-users.tf`, `15-licenses.tf`, `20-groups.tf`, `30-memberships.tf`, `40-mfa.tf`, `50-rbac.tf` |
+| `terraform-agents/` | `class-7-5/seir_1_cross_cloud_iam_lab_agents` | `10-managed-identities.tf`, `20-federation.tf`, `30-rbac.tf`, `40-evidence-storage.tf`, `45-fixture-access.tf` |
 
 Each new root uses `00-providers.tf`, `01-backend.tf`, shared lookups in `03-helper-data.tf` when needed, typed variables, locals, outputs, placeholder tfvars and mock plan tests. Use two-space indentation, uppercase service headings, direct references and stable keys. Pass the validated Arc resource ID across deployment boundaries. Avoid importing a resource already owned by another state.
 

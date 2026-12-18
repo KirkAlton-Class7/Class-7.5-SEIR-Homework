@@ -1,0 +1,122 @@
+id: EVID-ARC-003
+type: test
+execution_id: phase2-bam-20261218T024034Z
+previous_execution_id: phase2-roadmap-20261217T041722Z
+observed_at: "2026-12-18T02:40:34+00:00"
+source_revision: f4df21b7f2fa79d3dc12689287f4b3aa5e9fbd80
+scope: >-
+  Review of local Phase 2 source and saved December 17–18 UTC results.
+  The revision identifies the workflow and checkout base. Hashes below
+  include working files prepared for the same commit as this refresh.
+  No live cloud queries were repeated during the refresh.
+lineage:
+  baseline: EVID-ARC-002
+  change_type: refined
+  reason: >-
+    Execution evidence replaces the proposal for Gates 8–10 and 12–14.
+    Phase 1 remains historical. Its user cannot establish Han's Windows access.
+confidence: >-
+  High for stored test results and Terraform scope. The operator's browser
+  observations and sign-in summaries support My Apps MFA. The named policy
+  is inferred from What If and the policy inventory.
+human:
+  account: Han Solo
+  group: SEIR_SSO_Users
+  policy: SEIR-Require-MFA
+  trial_expiration: "2027-01-17"
+  observations:
+    - Terraform provisioned a P2-licensed member and a dedicated group.
+    - Han changed the password and registered TOTP.
+    - My Apps recorded an incomplete MFA challenge (50074) on December 17.
+    - OATH passed at 20:57:11 UTC. The linked request succeeded at 20:57:15.
+    - The recorded policy was enabled with membership present and VM login off.
+  unverified:
+    - Fresh Windows RDP MFA and access changes for this user.
+    - Separate emergency administrator sign-in after enforcement.
+workloads:
+  retired_pilot:
+    outcome: failed
+    expected_child_list_http: 403
+    observed_child_list_http: 200
+    resolution: >-
+      The checker skipped the response body. The operator removed the direct
+      Arc assignment and custom role. The revised pilot denies both Arc reads.
+  revised:
+    role: Storage Blob Data Reader
+    scope: One dedicated private container per managed identity.
+    r2d2: seir-inventory/inventory.json
+    c3po: seir-evidence/probe.txt
+    runs: 6
+    verified_reads: 9
+    arc_denials: 24
+    blob_denials: 15
+    checks_passed: 48
+    configuration_checks_per_run: 25
+    combined_checks_with_grants: 35
+    revocation: Each identity lost and regained its read independently.
+  closeout:
+    grant_removal_checks: 25
+    federation_removal_checks: 25
+    remaining_reader_grants: 0
+    remaining_federated_credentials: 0
+    remaining_resources: Two identities, two containers and one storage account.
+    remaining_data: Two synthetic files.
+    github: >-
+      Both main-only environments retained reviewer checks. Temporary main
+      protection ended after trust removal. Restore it before retesting.
+compute:
+  last_recorded_server_state: TERMINATED
+  temporary_client: absent
+  preview_only: One Windows client and two scoped firewall rules.
+used_by: [ROADMAP-ARC-002, FIND-ARC-001]
+source_review:
+  - anchored_path: "${repo_parent}/.github/workflows/seir-workload-access.yml"
+    sha256: b4312cca2a6c3a4d77c07492cae99efe2d006553e76c946fbc24837f111ff270
+  - repo_relative_path: PHASE-2-ROADMAP.md
+    sha256: f2fd53c4e99c10d44352df9bba34d33a4dafeaba703c9784c73957076a16e626
+  - repo_relative_path: reports/phase-2/preflight.md
+    sha256: ab4a2609050ec5cc0f5907b40eb79706466fd8d5c35b3088e6bce5d8b446a648
+  - repo_relative_path: evidence/phase-2/README.md
+    sha256: 3ef7ca70da47ed5498ce91a0ff19340bc56f93aed290857feaa7901ab9aa17e2
+  - repo_relative_path: terraform/31-windows-client.tf
+    sha256: a6b15689ce0868cf1bdb14991cf77739b72b2a60dc0b6dca7f350558c493da47
+  - repo_relative_path: terraform-entra/10-users.tf
+    sha256: baa13ea6e6d6d586f168f5017d76cf6f2451e77da626e5ce58063f754f43f8f8
+  - repo_relative_path: terraform-entra/40-mfa.tf
+    sha256: 7dde036eef9353cb853fdd2c5c3dca1a421a535f13727c7bb18421ba018f9621
+  - repo_relative_path: terraform-entra/50-rbac.tf
+    sha256: 1f6437ee0299d77d52c9697232ea2cf3d6b96539a4941a6573e7e5b8c9daf607
+  - repo_relative_path: reports/phase-2/han-bootstrap.json
+    sha256: 65f8daf5475282b5860d16b15f3116957ea061464007271d24f89e98fc13d78e
+  - repo_relative_path: reports/phase-2/han-report-only.json
+    sha256: f9389d93ac61680c639f50eeafd4cd15f333877791162d2e9de9d956d9cc6da5
+  - repo_relative_path: reports/phase-2/han-mfa-enabled.json
+    sha256: 842dcb6965d33c0fe54de668495e59141f757103b2b495ac6905c93d8a12da41
+  - repo_relative_path: gates/gate11.md
+    sha256: 2d246fea90bafd743c598d4884afc7e0a1a669349b1626f26c52ac375d37a722
+  - repo_relative_path: gates/gate12.md
+    sha256: 0c996983b18ea6126b200c00850b46f9a8ce1635045cc82b4878861450aff8b4
+  - repo_relative_path: gates/gate15.md
+    sha256: 8d305e85a141634efc394c3d7f30c8179ea76db43a3f2a593f52577eb5671d24
+  - repo_relative_path: terraform-agents/20-federation.tf
+    sha256: 60dcd861e9b240dcb1e7e6b79fbdf23617eeabdda03bd5250590ca96a271f7fe
+  - repo_relative_path: terraform-agents/30-rbac.tf
+    sha256: 30bb98a896451bdbcfc5d9c26de326e6ef6c7a9938cb8270da63c0c2ba97cbf3
+  - repo_relative_path: gates/check_agent_access.py
+    sha256: 0f8ca4a46142d1520e6654a31be2eb694f82e73ddaa40648a4bcb39f1481af83
+  - repo_relative_path: gates/verify_phase_2_gates.py
+    sha256: 71d6339b905b7132b684225412a094181a915390b8f80a5cd91373ba8bf94044
+  - repo_relative_path: reports/phase-2/workflow-pilot-failed.json
+    sha256: 5830bd3ac4685241ae413ca7ba54e89cb2fcbae06803cc9840332a7ea5123259
+  - repo_relative_path: reports/phase-2/agents-isolate.json
+    sha256: c9b5c4d1b5c94e32b5e0718a2e5bdd7804c7237792108e1fc03ff189f57ff7ef
+  - repo_relative_path: reports/phase-2/bam-scorecard.md
+    sha256: 8b360b537cdc09a73eee30f3311d45efcb3eced562264412efc6682460104664
+  - repo_relative_path: reports/phase-2/bam-scorecard.json
+    sha256: 19aa197e381ccfc4c449f7a373b836de478631358fd60f51ef09ec4d400ce94f
+  - repo_relative_path: reports/phase-2/bam-active.json
+    sha256: d64f3152c36d0465fb4c5f0777b0285989c48d92fc43ba2e1cd4ab39da854ba9
+  - repo_relative_path: reports/phase-2/agents-remove-grants.json
+    sha256: 104b43537808300bfcd3f94ce6c1d27988519abede055f95eea5fda850813ab9
+  - repo_relative_path: reports/phase-2/agents-remove-federation.json
+    sha256: 9242c2134121e3bc7019f96ccf35e524ef3b5025de58bcd6192c45a79f8264af

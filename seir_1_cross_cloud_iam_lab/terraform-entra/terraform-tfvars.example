@@ -1,0 +1,14 @@
+tenant_id       = "00000000-0000-0000-0000-000000000001"
+subscription_id = "00000000-0000-0000-0000-000000000002"
+lab_users = {
+  han_solo = {
+    username       = "hansolo"
+    given_name     = "Han"
+    surname        = "Solo"
+    usage_location = "US"
+    assign_p2      = true
+    rdp_member     = true
+  }
+}
+mfa_mode     = "disabled"
+enable_login = false

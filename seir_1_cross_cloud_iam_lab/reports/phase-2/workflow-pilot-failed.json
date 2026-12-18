@@ -1,0 +1,26 @@
+{
+  "url": "https://github.com/KirkAlton-Class7/Class-7.5-SEIR-Homework/actions/runs/50165931738",
+  "sha": "110f996db88e36f9404f795d52a9bbfdee1cf9a0",
+  "created": "2026-12-17T21:49:42Z",
+  "conclusion": "failure",
+  "jobs": {
+    "c3po": {
+      "expected": "revoked",
+      "conclusion": "success",
+      "checks": [
+        "PASS Arc machine expected 403, received 403 (AuthorizationFailed)",
+        "PASS Arc child run commands expected 403, received 403 (AuthorizationFailed)",
+        "PASS Private blob expected 403, received 403 (AuthorizationPermissionMismatch)"
+      ]
+    },
+    "r2d2": {
+      "expected": "granted",
+      "conclusion": "failure",
+      "checks": [
+        "PASS Arc machine expected 200, received 200 (machine ID verified)",
+        "FAIL Arc child run commands expected 403, received 200 (no matching proof)",
+        "PASS Private blob expected 403, received 403 (AuthorizationPermissionMismatch)"
+      ]
+    }
+  }
+}

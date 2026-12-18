@@ -3,3 +3,8 @@ directories:
   - gates
   - .agents/skills
   - rikb
+  - terraform-entra
+  - terraform-agents
+  - gates/tests
+  - reports/phase-2
+  - evidence/phase-2

@@ -1,9 +1,12 @@
 id: ROADMAP-ARC-002
-execution_id: phase2-roadmap-20261217T041722Z
-status: proposed
+execution_id: phase2-bam-20261218T024034Z
+status: in_progress
+evidence: EVID-ARC-003
 source: PHASE-2-ROADMAP.md
 provenance: User-supplied HW and BAM 1–3 requirements and the December 16 roadmap discussion.
-confidence: High for the assignment scope. Tenant licensing, authentication compatibility and federation remain unverified.
+confidence: >-
+  The pilot and federated access tests have recorded results. Windows
+  authentication and final cleanup remain open.
 baseline: EVID-ARC-002
 deployment_boundaries:
   - terraform
@@ -11,40 +14,70 @@ deployment_boundaries:
   - terraform-agents
 milestones:
   - id: ARC-08
+    status: reviewed
+    result: >-
+      P2 coverage and rollback recorded. Verify MFA on the actual RDP client at
+      Gate 11.
     assignment: [HW]
     objective: Verify tenant licensing, domain, client MFA support and resource ownership.
     acceptance: Record an enforceable policy path and rollback before deployment.
   - id: ARC-09
+    status: passed
+    result: >-
+      Terraform created Han and the group. Password rotation and TOTP
+      enrollment succeeded.
     requires: [ARC-08]
     assignment: [HW, BAM-1]
     objective: Provision a new member distinct from Chewbacca and an isolated SSO group in Terraform.
     acceptance: Verify member, group, initial credential change, absent grants and clean second plan.
   - id: ARC-10
+    status: passed
+    result: >-
+      My Apps recorded an incomplete challenge and fresh OATH success. Windows
+      remains separate.
     requires: [ARC-09]
     assignment: [HW]
-    objective: Enforce MFA for the pilot user including the intended remote sign-in.
+    objective: Enforce MFA for the pilot and test My Apps before the Gate 11 RDP test.
     acceptance: Capture policy evaluation, satisfied MFA and rejection without it.
   - id: ARC-11
+    status: pending
+    result: Start with MFA on, group membership present and VM login off.
     requires: [ARC-10]
     assignment: [HW]
     objective: Grant machine-scoped standard login through the new group.
     acceptance: Prove SSO to GCP Windows, standard privileges, revocation and restoration with fresh sessions.
   - id: ARC-12
+    status: passed
+    result: >-
+      Separate main-only environments and container scopes reviewed for R2-D2
+      and C-3PO.
     requires: [ARC-08]
     assignment: [BAM-2]
     objective: Review an AI-assisted permission matrix for inventory and document readers.
     acceptance: Specify trusted subjects, scopes, actions and negative tests per workload.
   - id: ARC-13
+    status: passed
+    result: >-
+      Replaced the failed direct Arc pilot with two isolated synthetic
+      fixtures.
     requires: [ARC-12]
     assignment: [BAM-2]
     objective: Pilot federated identities using Terraform and synthetic fixtures.
     acceptance: Record successful authorized reads and denied cross-workload reads.
   - id: ARC-14
+    status: passed
+    result: >-
+      Six revised runs passed 48 checks. Both grants and federation were then
+      removed.
     requires: [ARC-13]
     assignment: [BAM-3]
     objective: Generalize keyed identity, federation and scoped RBAC resources.
     acceptance: Test role allowlists, independent revocation, restoration and idempotence.
   - id: ARC-15
+    status: pending
+    result: >-
+      Five Azure resources and two fixtures remain. Verify after the Windows
+      tests.
     requires: [ARC-11, ARC-14]
     assignment: [HW, BAM-1, BAM-2, BAM-3]
     objective: Verify both paths and clean up temporary access and compute.
